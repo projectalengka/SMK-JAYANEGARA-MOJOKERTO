@@ -7,5 +7,7 @@ import { revalidatePath } from 'next/cache';
 export async function POST() {
   revalidatePath('/');
   revalidatePath('/ppdb');
+  revalidatePath('/galeri/dkv');
+  revalidatePath('/galeri/tkr');
   return NextResponse.json({ revalidated: true });
 }
