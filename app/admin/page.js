@@ -107,6 +107,15 @@ export default function AdminPage() {
   // --- PPDB: edit inline + tambah inline ---
   const [editingStep, setEditingStep] = useState(null);
   const [editingReq, setEditingReq] = useState(null);
+  // Konfirmasi hapus dua langkah di halaman (tanpa window.confirm() —
+  // dialog bawaan browser tidak tampil di sebagian browser otomatis).
+  // Berisi kunci baris yang sedang "dipersenjatai": klik pertama mengubah
+  // tombol jadi "Yakin hapus?", klik kedua baru menjalankan hapus.
+  const [armingDelete, setArmingDelete] = useState(null);
+  function armOrDelete(key, fn) {
+    if (armingDelete === key) { setArmingDelete(null); fn(); }
+    else setArmingDelete(key);
+  }
   const [newStep, setNewStep] = useState({ title: '', description: '' });
   const [newReq, setNewReq] = useState('');
 
@@ -366,7 +375,6 @@ export default function AdminPage() {
   }
 
   async function deletePhoto(photo) {
-    if (!confirm(`Hapus foto “${photo.title}”? Foto juga dihapus dari Storage bila berasal dari upload.`)) return;
     clearNotice();
     const sb = createBrowserSupabase();
     const { error } = await sb.from('photos').delete().eq('id', photo.id);
@@ -453,7 +461,6 @@ export default function AdminPage() {
   }
 
   async function deleteStep(id, title) {
-    if (!confirm(`Hapus langkah “${title}”?`)) return;
     clearNotice();
     const sb = createBrowserSupabase();
     const { error } = await sb.from('ppdb_steps').delete().eq('id', id);
@@ -494,7 +501,6 @@ export default function AdminPage() {
   }
 
   async function deleteReq(id, text) {
-    if (!confirm(`Hapus syarat “${text}”?`)) return;
     clearNotice();
     const sb = createBrowserSupabase();
     const { error } = await sb.from('ppdb_requirements').delete().eq('id', id);
@@ -717,7 +723,7 @@ export default function AdminPage() {
                           <td>
                             <div className="row-actions">
                               <button className="btn btn-sm" type="button" onClick={() => { setEditingPhoto({ ...p }); setEditFile(null); clearNotice(); }}>Edit</button>
-                              <button className="btn btn-sm btn-danger" type="button" onClick={() => deletePhoto(p)}>Hapus</button>
+                              <button className="btn btn-sm btn-danger" type="button" onClick={() => armOrDelete(`photo:${p.id}`, () => deletePhoto(p))}>{armingDelete === `photo:${p.id}` ? 'Yakin hapus?' : 'Hapus'}</button>
                             </div>
                           </td>
                         </tr>
@@ -852,7 +858,7 @@ export default function AdminPage() {
                   {editingStep?.id !== st.id && (
                     <div className="row-actions">
                       <button className="btn btn-sm" type="button" onClick={() => { setEditingStep({ ...st }); clearNotice(); }}>Edit</button>
-                      <button className="btn btn-sm btn-danger" type="button" onClick={() => deleteStep(st.id, st.title)}>Hapus</button>
+                      <button className="btn btn-sm btn-danger" type="button" onClick={() => armOrDelete(`step:${st.id}`, () => deleteStep(st.id, st.title))}>{armingDelete === `step:${st.id}` ? 'Yakin hapus?' : 'Hapus'}</button>
                     </div>
                   )}
                 </li>
@@ -879,7 +885,7 @@ export default function AdminPage() {
                       <span style={{ flex: 1 }}>{r.requirement}</span>
                       <span className="row-actions">
                         <button className="btn btn-sm" type="button" onClick={() => { setEditingReq({ ...r }); clearNotice(); }}>Edit</button>
-                        <button className="btn btn-sm btn-danger" type="button" onClick={() => deleteReq(r.id, r.requirement)}>Hapus</button>
+                        <button className="btn btn-sm btn-danger" type="button" onClick={() => armOrDelete(`req:${r.id}`, () => deleteReq(r.id, r.requirement))}>{armingDelete === `req:${r.id}` ? 'Yakin hapus?' : 'Hapus'}</button>
                       </span>
                     </>
                   )}
