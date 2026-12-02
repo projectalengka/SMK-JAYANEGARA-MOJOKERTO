@@ -30,6 +30,17 @@ export default function Header() {
     }
   }, [open ]);
 
+  // Escape menutup menu (tombol "tutup" di header tertutup overlay, jadi
+  // overlay butuh tombol tutupnya sendiri + shortcut keyboard).
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open ]);
+
   return (
     <>
       <header id="top">
@@ -77,6 +88,14 @@ export default function Header() {
       </header>
 
       <div id="menuOverlay" ref={overlayRef} className={open ? 'open' : ''}>
+        <button
+          className="menu-close"
+          type="button"
+          aria-label="Tutup menu"
+          onClick={() => setOpen(false)}
+        >
+          ×
+        </button>
         <nav onClick={() => setOpen(false)}>
           {MENU_LINKS.map((l) => (
             <Link key={l.href + l.label} href={l.href}>
