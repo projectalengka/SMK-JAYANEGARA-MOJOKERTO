@@ -1,4 +1,6 @@
-import { getSiteData, waLink } from '../../lib/data';
+import Link from 'next/link';
+import Image from 'next/image';
+import { getSiteData, WA_CHAT_MESSAGE, waLink } from '../../lib/data';
 import PpdbForm from './PpdbForm';
 
 export const revalidate = 60;
@@ -8,83 +10,141 @@ export const metadata = {
   description: 'Pendaftaran Peserta Didik Baru SMK Jayanegara 2026/2027. Gelombang 1, kuota 240, Open House 12 Desember 2026.',
 };
 
+// Halaman PPDB khusus persis file awal (.ppage): kartu info gelombang /
+// kuota / open house, 4 langkah versi halaman PPDB, syarat pendaftaran,
+// formulir singkat → WhatsApp, foto gedung + ajakan "Masih Ragu?".
 export default async function PpdbPage() {
   const data = await getSiteData();
   const s = data.settings;
   const ppdb = data.ppdb;
+  const wa = waLink(s.whatsapp_number, WA_CHAT_MESSAGE);
 
   return (
     <main>
-      <section style={{ paddingBottom: 40 }}>
-        <div className="wrap">
-          <span className="kicker">( Pendaftaran Peserta Didik Baru )</span>
-          <h1 style={{ fontSize: 'clamp(36px, 6vw, 64px)', marginTop: 10 }}>
-            {ppdb.title}
-          </h1>
-          <p style={{ color: 'var(--muted)', maxWidth: 640 }}>
-            {ppdb.wave_name} ({ppdb.wave_period}) • Kuota {ppdb.quota} siswa • Open House{' '}
-            {ppdb.open_house_note} • Pengumuman via {ppdb.announcement_via}
-          </p>
-          <div className="ppdb-facts" style={{ maxWidth: 720 }}>
-            <div className="ppdb-fact">
-              <b>{ppdb.wave_name}</b>
-              <span>{ppdb.wave_period}</span>
-            </div>
-            <div className="ppdb-fact">
-              <b>Kuota {ppdb.quota}</b>
-              <span>siswa baru</span>
-            </div>
-            <div className="ppdb-fact">
-              <b>Open House</b>
-              <span>{ppdb.open_house_note}</span>
-            </div>
-            <div className="ppdb-fact">
-              <b>Status</b>
-              <span>{ppdb.is_open ? 'Pendaftaran dibuka' : 'Pendaftaran ditutup'}</span>
-            </div>
-          </div>
+      <div className="ppage open" id="ppdbPage" aria-hidden="false" data-lenis-prevent>
+        <div className="ppage-bar">
+          <Link className="gback" href="/" style={{ background: 'var(--ink)', color: '#FFF6EC' }}>
+            ← Kembali
+          </Link>
+          <span className="gtitle">PPDB — SMK Jayanegara</span>
+          <span className="ppage-badge">GELOMBANG 1 DIBUKA</span>
         </div>
-      </section>
-
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap ppdb-grid">
-          <div>
-            <h2 style={{ fontSize: 26 }}>4 Langkah Pendaftaran</h2>
-            <ol className="steps">
-              {data.ppdbSteps.map((st) => (
-                <li key={st.step_number}>
-                  <b className="num">{String(st.step_number).padStart(2, '0')}</b>
-                  <span>
-                    <h3>{st.title}</h3>
-                    <p>{st.description}</p>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <h3 style={{ fontSize: 20, marginTop: 28 }}>Syarat Pendaftaran</h3>
-            <ul className="reqs">
-              {data.ppdbRequirements.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-            <p className="form-note" style={{ marginTop: 20 }}>
-              Butuh bantuan?{' '}
-              <a
-                href={waLink(
-                  s.whatsapp_number,
-                  'Halo SMK Jayanegara, saya mau bertanya tentang PPDB 2026/2027.'
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Chat panitia PPDB via WhatsApp →
-              </a>{' '}
-              (nomor yang tampil masih nomor contoh).
+        <div className="ppage-body">
+          <div className="ppage-head">
+            <span className="kicker">( PPDB 2026/2027 — Penerimaan Peserta Didik Baru )</span>
+            <h2>
+              Daftar di
+              <br />
+              <span className="grad">Jayanegara</span>
+            </h2>
+            <p>
+              Satu halaman khusus untuk semua info pendaftaran — jadwal, syarat, langkah daftar,
+              sampai tombol WhatsApp ke panitia. Isi formulir singkat di bawah, pesanmu langsung
+              tersusun rapi dan terkirim ke WA panitia.
             </p>
           </div>
-          <PpdbForm waNumber={s.whatsapp_number} majors={data.majors} />
+
+          <div className="ppage-info">
+            <div className="pinfo">
+              <b>
+                Gelombang <em>1</em>
+              </b>
+              <span>
+                {ppdb.wave_period_long}. Gelombang 2 dibuka jika kuota masih tersedia.
+              </span>
+            </div>
+            <div className="pinfo">
+              <b>
+                <em>{ppdb.quota}</em> Siswa
+              </b>
+              <span>
+                Kuota total untuk dua jurusan: DKV — Desain Komunikasi Visual &amp; TKR — Teknik
+                Kendaraan Ringan.
+              </span>
+            </div>
+            <div className="pinfo">
+              <b>
+                Open <em>House</em>
+              </b>
+              <span>
+                {ppdb.open_house_long}. Keliling studio DKV &amp; bengkel TKR, ngobrol langsung
+                dengan guru.
+              </span>
+            </div>
+          </div>
+
+          <div className="ppage-grid">
+            <div className="pcard">
+              <h3>
+                Empat Langkah <span className="grad">Pendaftaran</span>
+              </h3>
+              <ol className="psteps">
+                {data.ppdbPageSteps.map((st) => (
+                  <li key={st.step_number}>
+                    <b className="num2">{String(st.step_number).padStart(2, '0')}</b>
+                    <span>
+                      <b>{st.title}</b>
+                      {st.description}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="pcard dark">
+              <h3>
+                Syarat <span className="grad">Pendaftaran</span>
+              </h3>
+              <ul className="preq">
+                {data.ppdbRequirements.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+              <p style={{ fontSize: '13.5px', lineHeight: 1.8, marginTop: 18, color: 'rgba(255,243,230,.75)' }}>
+                Beasiswa prestasi &amp; afirmasi tersedia — tanyakan ketersediaannya langsung ke
+                panitia lewat WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <div className="ppage-grid">
+            <div className="pcard">
+              <PpdbForm waNumber={s.whatsapp_number} />
+            </div>
+            <div>
+              <figure className="hero-img" style={{ borderRadius: 26, height: 300 }}>
+                <Image
+                  src="/images/sekolah.jpg"
+                  alt="Gedung utama SMK Jayanegara"
+                  width={800}
+                  height={400}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+                <figcaption>
+                  ✦ <b>SMK Jayanegara</b> — Handal • Berkarakter
+                </figcaption>
+              </figure>
+              <div className="ppage-cta">
+                <div>
+                  <h3>
+                    Masih Ragu?
+                    <br />
+                    Ngobrol Dulu.
+                  </h3>
+                  <p>
+                    Panitia siap menjawab soal jurusan, biaya, beasiswa, dan jadwal — tanpa wajib
+                    langsung daftar.
+                  </p>
+                </div>
+                <a href={wa} target="_blank" rel="noopener noreferrer">
+                  <button className="btn-white magnet" type="button">
+                    Chat Panitia ↗
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
