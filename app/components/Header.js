@@ -1,51 +1,99 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+
+// Header persis file awal: floating glass bar, lockup brand (emblem
+// topi toga SVG + SMK • Yogyakarta / JAYA-NEGARA / Handal • Berkarakter),
+// tombol PPDB + Menu. Menu overlay: tautan raksasa bernomor + baris kontak.
+const MENU_LINKS = [
+  { href: '/', label: 'Beranda', num: '01' },
+  { href: '/#tentang', label: 'Tentang', num: '02' },
+  { href: '/#jurusan', label: 'Jurusan', num: '03' },
+  { href: '/#galeri', label: 'Galeri', num: '04' },
+  { href: '/ppdb', label: 'PPDB', num: '05' },
+  { href: '/admin', label: 'Administrator', num: '06 — Login 🔒' },
+];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const overlayRef = useRef(null);
+
+  useEffect(() => {
+    if (open && overlayRef.current) {
+      gsap.fromTo(
+        '#menuOverlay nav a',
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: 'power3.out', delay: 0.08 },
+      );
+    }
+  }, [open ]);
+
   return (
     <>
-      <header className="site-header" id="top">
-        <Link className="brand" href="/">
-          <span className="brand-mark" aria-hidden="true">🎓</span>
-          <span className="brand-text">
-            <span className="brand-eyebrow">SMK • YOGYAKARTA</span>
-            <span className="brand-name">
-              JAYA<em>NEGARA</em>
+      <header id="top">
+        <div className="h-left">
+          <Link className="brand" href="/" aria-label="SMK Jayanegara — Handal Berkarakter">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 3 28 8.5v3L16 17 4 11.5v-3L16 3Z" fill="#fff" />
+                <path d="M9 14.2V21c0 2 3.1 3.6 7 3.6s7-1.6 7-3.6v-6.8l-7 3.2-7-3.2Z" fill="#fff" opacity=".92" />
+                <path d="M26.5 12v8.2" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+                <circle cx="26.5" cy="23" r="1.9" fill="#fff" />
+              </svg>
             </span>
-            <span className="brand-slogan">HANDAL • BERKARAKTER</span>
-          </span>
-        </Link>
-        <span className="header-spacer" />
-        <Link className="btn header-ppdb" href="/ppdb">
-          PPDB 2026/2027
-        </Link>
-        <button
-          className="btn ghost menu-btn"
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Buka menu"
-        >
-          ☰ Menu
-        </button>
+            <span className="brand-text">
+              <span className="brand-eyebrow">SMK • Yogyakarta</span>
+              <span className="brand-name">
+                Jaya<em>negara</em>
+              </span>
+              <span className="brand-tag">Handal • Berkarakter</span>
+            </span>
+          </Link>
+        </div>
+        <div className="h-right">
+          <Link className="pill grad hide-m magnet" href="/ppdb">
+            PPDB 2026/2027 ↗
+          </Link>
+          <button
+            className="pill menu-pill magnet"
+            id="menuBtn"
+            type="button"
+            aria-label="Buka menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? (
+              <>
+                tutup <span style={{ fontSize: 18 }}>×</span>
+              </>
+            ) : (
+              <>
+                Menu <span style={{ fontSize: 17, lineHeight: 1 }}>≡</span>
+              </>
+            )}
+          </button>
+        </div>
       </header>
 
-      <div className={`menu-overlay ${open ? 'open' : ''}`} role="dialog" aria-label="Menu">
-        <button className="menu-close" type="button" onClick={() => setOpen(false)} aria-label="Tutup menu">
-          ✕ Tutup
-        </button>
+      <div id="menuOverlay" ref={overlayRef} className={open ? 'open' : ''}>
         <nav onClick={() => setOpen(false)}>
-          <Link href="/"><span>01</span>Beranda</Link>
-          <Link href="/#showcase"><span>02</span>Sekolah Kami</Link>
-          <Link href="/#jurusan"><span>03</span>Jurusan</Link>
-          <Link href="/#kehidupan"><span>04</span>Kehidupan Sekolah</Link>
-          <Link href="/ppdb"><span>05</span>PPDB 2026/2027</Link>
-          <Link href="/admin"><span>06</span>Administrator</Link>
+          {MENU_LINKS.map((l) => (
+            <Link key={l.href + l.label} href={l.href}>
+              {l.label} <small>{l.num}</small>
+            </Link>
+          ))}
         </nav>
-        <p style={{ marginTop: 28, color: 'rgba(255,255,255,0.65)' }}>
-          SMK Jayanegara — Handal Berkarakter. Jam sekolah 07.00–15.30 WIB, Senin–Jumat.
+        <p
+          style={{
+            fontWeight: 400,
+            fontSize: '12.5px',
+            letterSpacing: '.02em',
+            color: '#C9BBA9',
+          }}
+        >
+          SMK Jayanegara — Jl. Pendidikan Raya No. 8, Yogyakarta • halo@smkjayanegara.sch.id •
+          (0274) 555-018
         </p>
       </div>
     </>
