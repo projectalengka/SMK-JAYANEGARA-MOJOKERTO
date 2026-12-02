@@ -135,6 +135,17 @@ export default function AdminPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
+  // Form Edit Foto dirender di bawah semua tabel kategori — tanpa ini,
+  // klik Edit tampak "tidak terjadi apa-apa" karena formnya muncul jauh
+  // di bawah layar. Begitu form edit dibuka, gulir halaman ke formnya.
+  useEffect(() => {
+    if (!editingPhoto) return;
+    const t = setTimeout(() => {
+      document.getElementById('edit-foto-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+    return () => clearTimeout(t);
+  }, [editingPhoto]);
+
   async function loadAll() {
     const sb = createBrowserSupabase();
     if (!sb) return;
@@ -736,7 +747,7 @@ export default function AdminPage() {
           })}
 
           {editingPhoto && (
-            <form onSubmit={savePhotoEdit} style={{ marginTop: 28, border: '1.5px solid var(--orange)', borderRadius: 16, padding: 18, background: '#FFF8F1' }}>
+            <form id="edit-foto-form" onSubmit={savePhotoEdit} style={{ marginTop: 28, border: '1.5px solid var(--orange)', borderRadius: 16, padding: 18, background: '#FFF8F1', scrollMarginTop: 16 }}>
               <h3 style={{ marginTop: 0 }}>Edit Foto — {editingPhoto.title}</h3>
               <p style={{ margin: '0 0 10px' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
