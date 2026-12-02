@@ -31,15 +31,6 @@ export default function Footer() {
         <br />
         <Link href="/#jurusan">Jurusan</Link> • <Link href="/#galeri">Galeri</Link> •{' '}
         <Link href="/ppdb">PPDB</Link> • <Link href="/admin">Administrator</Link>
-        <br />
-        <br />
-        Template contoh — angka, alamat
-        <br />
-        &amp; kontak tinggal diganti dengan
-        <br />
-        data asli SMK Jayanegara.
-        <br />
-        Terinspirasi dari motion.zajno.com
       </div>
     </footer>
   );
