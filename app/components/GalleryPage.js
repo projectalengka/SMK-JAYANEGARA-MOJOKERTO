@@ -42,7 +42,6 @@ export default function GalleryPage({ code, title, subtitle, intro, items, other
 
         {isDkv ? (
           <div className="mood">
-            <span className="bgword" aria-hidden="true">DKV</span>
             {items.map((p, i) => (
               <figure
                 key={p.image_url}
