@@ -27,7 +27,7 @@ export default function Majors({ majors, photos }) {
     if (!fine) return undefined;
     const prev = previewRef.current;
     if (!prev) return undefined;
-    gsap.set(prev, { xPercent: -50, yPercent: -118, scale: 0.88, rotate: -2 });
+    gsap.set(prev, { xPercent: -50, yPercent: -118, scale: 0.88, rotate: -2, autoAlpha: 0 });
     const xTo = gsap.quickTo(prev, 'x', { duration: 0.7, ease: 'power3' });
     const yTo = gsap.quickTo(prev, 'y', { duration: 0.7, ease: 'power3' });
     const rTo = gsap.quickTo(prev, 'rotation', { duration: 0.8, ease: 'power3' });
@@ -36,6 +36,14 @@ export default function Majors({ majors, photos }) {
       xTo(e.clientX - r.left);
       yTo(e.clientY - r.top);
       rTo(gsap.utils.clamp(-9, 9, (e.movementX || 0) * 0.7));
+      // Jangan tutupi judul jurusan: preview disembunyikan saat kursor
+      // berada di atas kepala baris (.jur-head), baru muncul saat kursor
+      // berada di area detail/latar section.
+      if (e.target.closest('.jur-head')) {
+        gsap.to(prev, { autoAlpha: 0, scale: 0.88, duration: 0.3, ease: 'power3.out' });
+      } else {
+        gsap.to(prev, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power3.out' });
+      }
     };
     const onLeave = () => gsap.to(prev, { autoAlpha: 0, scale: 0.88, duration: 0.45, ease: 'power3.out' });
     section.addEventListener('mousemove', onMove);
@@ -81,10 +89,7 @@ export default function Majors({ majors, photos }) {
               onClick={() => toggle(i)}
               onMouseEnter={() => {
                 const prev = previewRef.current;
-                if (prev) {
-                  prev.src = m.cover_photo_url;
-                  gsap.to(prev, { autoAlpha: 1, scale: 1, duration: 0.55, ease: 'power3.out' });
-                }
+                if (prev) prev.src = m.cover_photo_url;
               }}
             >
               <span className="num">/ 0{i + 1}</span>
