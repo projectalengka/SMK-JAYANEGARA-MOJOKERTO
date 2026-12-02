@@ -105,8 +105,7 @@ export default function PpdbForm({ waNumber }) {
         </button>
         <p className="pnote">
           Tombol di atas membuka WhatsApp dengan pesan yang sudah terisi otomatis — tinggal tekan
-          kirim di aplikasi WA. Nomor panitia saat ini masih nomor contoh, ganti dengan nomor WA
-          resmi sekolah.
+          kirim di aplikasi WA.
         </p>
         {status && (
           <p className="form-note" role="status">
