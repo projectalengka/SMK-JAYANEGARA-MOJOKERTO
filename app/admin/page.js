@@ -747,7 +747,7 @@ export default function AdminPage() {
           })}
 
           {editingPhoto && (
-            <form id="edit-foto-form" onSubmit={savePhotoEdit} style={{ marginTop: 28, border: '1.5px solid var(--orange)', borderRadius: 16, padding: 18, background: '#FFF8F1', scrollMarginTop: 16 }}>
+            <form id="edit-foto-form" onSubmit={savePhotoEdit} style={{ marginTop: 28, border: '1.5px solid var(--orange)', borderRadius: 16, padding: 18, background: '#FFF8F1', scrollMarginTop: 104 }}>
               <h3 style={{ marginTop: 0 }}>Edit Foto — {editingPhoto.title}</h3>
               <p style={{ margin: '0 0 10px' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
