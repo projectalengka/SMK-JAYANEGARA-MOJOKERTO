@@ -89,7 +89,7 @@ export default function Motion() {
           if (resetCall) resetCall.kill();
           resetCall = gsap.delayedCall(0.7, () => marqueeTween.timeScale(1));
         };
-        lenis.on('scroll', onScroll);
+        lenis.on('scroll', onScrollVel);
       }
 
       // --- Hero intro (hanya saat pertama kali load) ---
