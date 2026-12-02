@@ -13,7 +13,7 @@ export default function Showcase({ photos }) {
 
   return (
     <div>
-      <figure className="camp-main">
+      <figure className="camp-main reveal">
         <Image src={main.image_url} alt={main.title || 'Foto sekolah'} fill sizes="(max-width: 700px) 100vw, 60vw" priority />
         <span className="camp-chip" style={{ position: 'absolute', top: 16, left: 16 }}>
           01 — Foto Utama

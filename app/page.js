@@ -62,10 +62,25 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* MARQUEE — strip berjalan, kecepatan merespons scroll */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((half) => (
+            <div className="marquee-half" key={half}>
+              {['HANDAL', 'BERKARAKTER', 'DKV', 'TKR', 'PPDB 2026/2027', 'SMK JAYANEGARA'].map((item) => (
+                <span key={item}>
+                  {item} <i>✦</i>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* CAMPUS SHOWCASE */}
       <section id="showcase">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head reveal">
             <div>
               <span className="kicker">( Jelajahi Sekolah )</span>
               <h2>
@@ -104,7 +119,7 @@ export default async function Home() {
       </section>
 
       {/* STATEMENT */}
-      <section className="statement">
+      <section className="statement reveal">
         <div className="wrap">
           <span className="kicker">( Filosofi Kami )</span>
           <h2>
@@ -120,7 +135,7 @@ export default async function Home() {
       {/* STATISTIK */}
       <section className="stats" aria-label="Statistik sekolah">
         {data.stats.map((st) => (
-          <div className="stat" key={st.label}>
+          <div className="stat reveal" key={st.label}>
             <b>
               {st.value}
               <em>{st.suffix}</em>
@@ -133,7 +148,7 @@ export default async function Home() {
       {/* JURUSAN */}
       <section id="jurusan">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head reveal">
             <div>
               <span className="kicker">( 01 — Jurusan )</span>
               <h2>
@@ -144,7 +159,7 @@ export default async function Home() {
           </div>
           <div className="major-grid">
             {data.majors.map((m, i) => (
-              <article key={m.code} className={`major-card ${i === 1 ? 'dark' : ''}`}>
+              <article key={m.code} className={`major-card reveal ${i === 1 ? 'dark' : ''}`}>
                 <Image src={m.cover_photo_url || '/images/sekolah.jpg'} alt={m.name} width={800} height={480} />
                 <div className="major-body">
                   <span className="kicker">{m.code}</span>
@@ -165,7 +180,7 @@ export default async function Home() {
 
           {/* Galeri per jurusan */}
           {data.majors.map((m) => (
-            <div key={`gal-${m.code}`} style={{ marginTop: 36 }}>
+            <div key={`gal-${m.code}`} className="reveal" style={{ marginTop: 36 }}>
               <h3 style={{ fontSize: 22 }}>
                 Galeri {m.code} — {m.name}
               </h3>
@@ -188,7 +203,7 @@ export default async function Home() {
       {/* KEHIDUPAN SEKOLAH */}
       <section id="kehidupan">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head reveal">
             <div>
               <span className="kicker">( 02 — Kehidupan Sekolah )</span>
               <h2>
@@ -199,7 +214,7 @@ export default async function Home() {
           </div>
           <div className="life-grid">
             {data.photos.kegiatan.map((p) => (
-              <article className="life-card" key={p.image_url}>
+              <article className="life-card reveal" key={p.image_url}>
                 <Image src={p.image_url} alt={p.title} width={600} height={440} />
                 <div>
                   <h3>{p.title}</h3>
@@ -222,7 +237,7 @@ export default async function Home() {
       {/* PPDB RINGKAS */}
       <section className="ppdb-section" id="ppdb">
         <div className="wrap">
-          <div className="sec-head">
+          <div className="sec-head reveal">
             <div>
               <span className="kicker">( 03 — PPDB )</span>
               <h2>{ppdb.title}</h2>
@@ -233,7 +248,7 @@ export default async function Home() {
           </div>
           <div className="ppdb-grid">
             <div>
-              <div className="ppdb-facts">
+              <div className="ppdb-facts reveal">
                 <div className="ppdb-fact">
                   <b>{ppdb.wave_name}</b>
                   <span>{ppdb.wave_period}</span>
@@ -251,7 +266,7 @@ export default async function Home() {
                   <span>via {ppdb.announcement_via}</span>
                 </div>
               </div>
-              <ol className="steps">
+              <ol className="steps reveal">
                 {data.ppdbSteps.map((st) => (
                   <li key={st.step_number}>
                     <b className="num">{String(st.step_number).padStart(2, '0')}</b>
@@ -293,7 +308,7 @@ export default async function Home() {
       </section>
 
       {/* CTA */}
-      <div className="cta">
+      <div className="cta reveal">
         <h2>Siap Jadi Bagian dari Jayanegara?</h2>
         <p>
           Daftarkan dirimu di {ppdb.title} — {ppdb.wave_name}, kuota {ppdb.quota} siswa. Praktik 70%,
@@ -305,7 +320,7 @@ export default async function Home() {
       </div>
 
       {/* FOOTER */}
-      <footer className="site-footer">
+      <footer className="site-footer reveal">
         <div className="footer-grid">
           <div>
             <h3>

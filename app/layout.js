@@ -1,6 +1,7 @@
 import { Poppins } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
+import Motion from './components/Motion';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="id" className={poppins.variable}>
       <body>
+        <Motion />
         <Header />
         {children}
         <a
