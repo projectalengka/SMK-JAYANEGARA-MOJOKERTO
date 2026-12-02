@@ -12,7 +12,11 @@ gsap.registerPlugin(ScrollTrigger);
 // detail (Yang Dipelajari + Prospek Kerja + tombol galeri), hanya satu
 // yang terbuka; foto preview mengikuti kursor di area jurusan (desktop).
 export default function Majors({ majors, photos }) {
-  const [openIdx, setOpenIdx] = useState(0);
+  // Kedua jurusan terbuka sejak awal dan bisa ditutup/dibuka masing-masing
+  // secara independen — jadi detail DKV dan TKR (foto + Yang Dipelajari +
+  // Prospek Kerja + tombol galeri) selalu tampil berdampingan dengan
+  // penataan yang sama, bukan hanya satu yang terbuka.
+  const [openSet, setOpenSet] = useState([0, 1]);
   const sectionRef = useRef(null);
   const previewRef = useRef(null);
 
@@ -43,14 +47,14 @@ export default function Majors({ majors, photos }) {
   }, []);
 
   function toggle(i) {
-    const next = openIdx === i ? -1 : i;
-    setOpenIdx(next);
+    const next = openSet.includes(i) ? openSet.filter((x) => x !== i) : [...openSet, i];
+    setOpenSet(next);
     // Animasi tinggi detail seperti file awal (GSAP height auto/0).
     const section = sectionRef.current;
     if (!section) return;
     const details = section.querySelectorAll('.jur-detail');
     details.forEach((det, idx) => {
-      const shouldOpen = idx === next;
+      const shouldOpen = next.includes(idx);
       gsap.to(det, {
         height: shouldOpen ? 'auto' : 0,
         duration: 0.9,
@@ -65,7 +69,7 @@ export default function Majors({ majors, photos }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img id="jurPreview" ref={previewRef} src={majors[0]?.cover_photo_url || '/images/dkv.jpg'} alt="" aria-hidden="true" />
       {majors.map((m, i) => {
-        const isOpen = openIdx === i;
+        const isOpen = openSet.includes(i);
         const gal = photos?.[m.code.toLowerCase()] || [];
         return (
           <article key={m.code} className={`jur${isOpen ? ' open' : ''}`}>
