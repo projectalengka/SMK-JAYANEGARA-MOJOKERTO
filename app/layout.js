@@ -15,7 +15,7 @@ const poppins = Poppins({
 export const metadata = {
   title: 'SMK Jayanegara — Handal Berkarakter',
   description:
-    'SMK Jayanegara Yogyakarta — Handal Berkarakter. Jurusan DKV dan TKR. Belajar praktik langsung, terampil & siap kerja. PPDB 2026/2027 Gelombang 1 dibuka.',
+    'SMK Jayanegara Mojokerto — Handal Berkarakter. Jurusan DKV dan TKR. Belajar praktik langsung, terampil & siap kerja. PPDB 2026/2027 Gelombang 1 dibuka.',
 };
 
 const WA_SVG_PATH =
@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <a
           className="wa-float"
-          href="https://wa.me/6281234567890?text=Halo%20Panitia%20PPDB%20SMK%20Jayanegara%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20siswa%20baru%202026%2F2027."
+          href="https://wa.me/628970005757?text=Halo%20Panitia%20PPDB%20SMK%20Jayanegara%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20siswa%20baru%202026%2F2027."
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat PPDB via WhatsApp"

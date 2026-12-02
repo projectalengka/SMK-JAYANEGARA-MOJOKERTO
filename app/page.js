@@ -41,7 +41,7 @@ export default async function Home() {
           <div className="hero-eyebrow" id="heroEyebrow">
             <span className="eline" aria-hidden="true" />
             <span className="txt">
-              SMK <b>Jayanegara</b> — Sekolah Kejuruan Yogyakarta
+              SMK <b>Jayanegara</b> — Sekolah Kejuruan Mojokerto
             </span>
             <span className="eline" aria-hidden="true" />
           </div>

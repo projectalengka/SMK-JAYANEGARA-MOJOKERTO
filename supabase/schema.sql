@@ -10,10 +10,10 @@ create table if not exists public.settings (
   school_name text not null default 'SMK JAYANEGARA',
   slogan text not null default 'HANDAL BERKARAKTER',
   tagline text default 'Belajar Praktik Langsung, Terampil & Siap Kerja',
-  address text default 'Jl. Pendidikan Raya No. 8, Yogyakarta',
+  address text default 'Jl. Raya Bicak No. 06, Mojokerto',
   phone text default '',
   email text default '',
-  whatsapp_number text default '6281234567890', -- GANTI dengan nomor WA panitia PPDB yang asli
+  whatsapp_number text default '628970005757', -- nomor WA resmi sekolah (Instagram @smkjayanegara_trowulan)
   hero_photo_url text default '',
   established_year int default 1998,
   accreditation text default 'A',

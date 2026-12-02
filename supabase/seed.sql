@@ -3,11 +3,11 @@
 -- Jalankan SETELAH schema.sql, di SQL Editor Supabase.
 -- Isi di bawah ini sama persis dengan website awal (file index.html
 -- asli): copy, langkah, syarat, dan pemetaan foto per kategori.
--- Nomor WA masih contoh 6281234567890 — ganti dengan nomor asli.
+-- Nomor WA resmi sekolah: 628970005757 (Instagram @smkjayanegara_trowulan).
 -- ============================================================
 
 insert into public.settings (id, school_name, slogan, tagline, address, phone, email, whatsapp_number, established_year, accreditation)
-values (1, 'SMK JAYANEGARA', 'HANDAL BERKARAKTER', 'Belajar Praktik Langsung, Terampil & Siap Kerja', 'Jl. Pendidikan Raya No. 8, Yogyakarta 55165', '(0274) 555-018', 'halo@smkjayanegara.sch.id', '6281234567890', 1998, 'A')
+values (1, 'SMK JAYANEGARA', 'HANDAL BERKARAKTER', 'Belajar Praktik Langsung, Terampil & Siap Kerja', 'Jl. Raya Bicak No. 06, Mojokerto', '(0274) 555-018', 'halo@smkjayanegara.sch.id', '628970005757', 1998, 'A')
 on conflict (id) do update set
   school_name = excluded.school_name,
   slogan = excluded.slogan,

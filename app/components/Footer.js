@@ -13,7 +13,7 @@ export default function Footer() {
       <div>
         SMK JAYANEGARA
         <br />
-        Jl. Pendidikan Raya No. 8, Yogyakarta 55165
+        Jl. Raya Bicak No. 06, Mojokerto
         <br />
         Akreditasi A • Jurusan DKV & TKR
       </div>

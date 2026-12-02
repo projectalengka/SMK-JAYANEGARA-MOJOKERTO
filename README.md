@@ -79,7 +79,7 @@ hanya panel admin yang menampilkan pesan "Supabase belum dikonfigurasi".
 
 ## Yang masih perlu dari pengguna
 
-- **Nomor WhatsApp panitia PPDB yang asli** — sekarang masih contoh `6281234567890`
+- **Nomor WhatsApp panitia PPDB** — sudah nomor resmi `628970005757`
   (di `lib/data.js` fallback dan di tabel `settings.whatsapp_number`). Ganti lewat
   panel admin (Info Umum & Hero) setelah Supabase aktif.
 - **Foto asli sekolah** — foto sekarang masih foto representatif dari website lama.

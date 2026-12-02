@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 // Header persis file awal: floating glass bar, lockup brand (emblem
-// topi toga SVG + SMK • Yogyakarta / JAYA-NEGARA / Handal • Berkarakter),
+// topi toga SVG + SMK • Mojokerto / JAYA-NEGARA / Handal • Berkarakter),
 // tombol PPDB + Menu. Menu overlay: tautan raksasa bernomor + baris kontak.
 const MENU_LINKS = [
   { href: '/', label: 'Beranda', num: '01' },
@@ -55,7 +55,7 @@ export default function Header() {
               </svg>
             </span>
             <span className="brand-text">
-              <span className="brand-eyebrow">SMK • Yogyakarta</span>
+              <span className="brand-eyebrow">SMK • Mojokerto</span>
               <span className="brand-name">
                 Jaya<em>negara</em>
               </span>
@@ -111,7 +111,7 @@ export default function Header() {
             color: '#C9BBA9',
           }}
         >
-          SMK Jayanegara — Jl. Pendidikan Raya No. 8, Yogyakarta • halo@smkjayanegara.sch.id •
+          SMK Jayanegara — Jl. Raya Bicak No. 06, Mojokerto • halo@smkjayanegara.sch.id •
           (0274) 555-018
         </p>
       </div>

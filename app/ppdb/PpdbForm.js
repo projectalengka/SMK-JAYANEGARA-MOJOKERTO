@@ -78,7 +78,7 @@ export default function PpdbForm({ waNumber }) {
           <input
             id="ppdbAsal"
             type="text"
-            placeholder="Contoh: SMP Negeri 1 Yogyakarta"
+            placeholder="Contoh: SMP Negeri 1 Mojokerto"
             value={form.origin}
             onChange={(e) => update('origin', e.target.value)}
           />

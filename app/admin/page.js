@@ -632,7 +632,7 @@ export default function AdminPage() {
           <div className="field"><label>Alamat</label><input value={settings.address || ''} onChange={(e) => setSettings({ ...settings, address: e.target.value })} /></div>
           <div className="field"><label>Telepon</label><input value={settings.phone || ''} onChange={(e) => setSettings({ ...settings, phone: e.target.value })} /></div>
           <div className="field"><label>Email</label><input value={settings.email || ''} onChange={(e) => setSettings({ ...settings, email: e.target.value })} /></div>
-          <div className="field"><label>Nomor WhatsApp PPDB (contoh: 6281234567890 — ganti dengan nomor asli)</label><input value={settings.whatsapp_number || ''} onChange={(e) => setSettings({ ...settings, whatsapp_number: e.target.value })} /></div>
+          <div className="field"><label>Nomor WhatsApp PPDB</label><input value={settings.whatsapp_number || ''} onChange={(e) => setSettings({ ...settings, whatsapp_number: e.target.value })} /></div>
           <div className="field">
             <label>Foto hero</label>
             {settings.hero_photo_url ? (
