@@ -1013,3 +1013,30 @@ section { padding: 0; }
 .camp-main img, .camp-small img { position: static; }
 /* hero-img di halaman PPDB: figure asli */
 .hero-img img { position: static; }
+
+/* ---------- Statistik: perbaikan visual (angka + suffix sebaris, kartu ringkas) ---------- */
+/* Penyebab tampilan aneh: rule lama ".stat span" (display:block, 12px) ikut
+   mengenai <span class="count"> di dalam <b>, sehingga angkanya mengecil
+   dan suffix %/+ jatuh ke baris bawah dengan ukuran besar. Override di sini
+   mengembalikan angka+suffix ke satu baris besar, dan kartu dibuat ringkas. */
+.stats { align-items: stretch; }
+.stat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 28px 18px; min-height: 148px; text-align: center;
+}
+.stat b {
+  display: flex; align-items: baseline; justify-content: center; gap: 2px;
+  font-size: clamp(38px, 4.5vw, 54px); line-height: 1; letter-spacing: -0.02em;
+}
+.stat b .count { display: inline; font-size: inherit; line-height: inherit; margin: 0; }
+.stat b em {
+  display: inline; font-size: 0.62em; line-height: 1;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat > span {
+  display: block; margin-top: 0; font-size: 11.5px; line-height: 1.6;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+@media (max-width: 800px) {
+  .stat { min-height: 132px; padding: 22px 14px; }
+}
