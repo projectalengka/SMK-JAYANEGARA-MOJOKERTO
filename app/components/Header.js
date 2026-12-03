@@ -2,50 +2,54 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 
-// Header persis file awal: floating glass bar, lockup brand (emblem
-// topi toga SVG + SMK • Mojokerto / JAYA-NEGARA / Handal • Berkarakter),
-// tombol PPDB + Menu. Menu overlay: tautan raksasa bernomor + baris kontak.
+// Header: floating glass bar, lockup brand (logo resmi sekolah bila ada,
+// kalau tidak ikon topi toga SVG) + teks SMK • Mojokerto / JAYA-NEGARA /
+// Handal • Berkarakter, tombol PPDB + Menu.
+// Menu: panel dropdown kaca di bawah header (bukan overlay fullscreen).
+// Dropdown menutup saat: klik link, klik di luar panel, tekan Escape,
+// atau klik tombol Menu lagi.
 const MENU_LINKS = [
   { href: '/', label: 'Beranda', num: '01' },
   { href: '/#tentang', label: 'Tentang', num: '02' },
   { href: '/#jurusan', label: 'Jurusan', num: '03' },
   { href: '/#galeri', label: 'Galeri', num: '04' },
   { href: '/ppdb', label: 'PPDB', num: '05' },
-  { href: '/admin', label: 'Administrator', num: '06 — Login 🔒' },
+  { href: '/admin', label: 'Administrator', num: '06', tag: 'Login' },
 ];
 
-export default function Header() {
+export default function Header({ logoUrl }) {
   const [open, setOpen] = useState(false);
-  const overlayRef = useRef(null);
+  const dropRef = useRef(null);
+  const btnRef = useRef(null);
 
-  useEffect(() => {
-    if (open && overlayRef.current) {
-      gsap.fromTo(
-        '#menuOverlay nav a',
-        { y: 36, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: 'power3.out', delay: 0.08 },
-      );
-    }
-  }, [open ]);
-
-  // Escape menutup menu (tombol "tutup" di header tertutup overlay, jadi
-  // overlay butuh tombol tutupnya sendiri + shortcut keyboard).
+  // Escape menutup dropdown; klik di luar panel juga menutupnya.
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') setOpen(false);
     };
+    const onDown = (e) => {
+      const inDrop = dropRef.current && dropRef.current.contains(e.target);
+      const onBtn = btnRef.current && btnRef.current.contains(e.target);
+      if (!inDrop && !onBtn) setOpen(false);
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onDown);
+    };
   }, [open ]);
 
   return (
-    <>
-      <header id="top">
-        <div className="h-left">
-          <Link className="brand" href="/" aria-label="SMK Jayanegara — Handal Berkarakter">
+    <header id="top">
+      <div className="h-left">
+        <Link className="brand" href="/" aria-label="SMK Jayanegara — Handal Berkarakter">
+          {logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="brand-logo" src={logoUrl} alt="Logo SMK Jayanegara" />
+          ) : (
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
                 <path d="M16 3 28 8.5v3L16 17 4 11.5v-3L16 3Z" fill="#fff" />
@@ -54,67 +58,62 @@ export default function Header() {
                 <circle cx="26.5" cy="23" r="1.9" fill="#fff" />
               </svg>
             </span>
-            <span className="brand-text">
-              <span className="brand-eyebrow">SMK • Mojokerto</span>
-              <span className="brand-name">
-                Jaya<em>negara</em>
-              </span>
-              <span className="brand-tag">Handal • Berkarakter</span>
+          )}
+          <span className="brand-text">
+            <span className="brand-eyebrow">SMK • Mojokerto</span>
+            <span className="brand-name">
+              Jaya<em>negara</em>
             </span>
-          </Link>
-        </div>
-        <div className="h-right">
-          <Link className="pill grad hide-m magnet" href="/ppdb">
-            PPDB 2026/2027 ↗
-          </Link>
-          <button
-            className="pill menu-pill magnet"
-            id="menuBtn"
-            type="button"
-            aria-label="Buka menu"
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? (
-              <>
-                tutup <span style={{ fontSize: 18 }}>×</span>
-              </>
-            ) : (
-              <>
-                Menu <span style={{ fontSize: 17, lineHeight: 1 }}>≡</span>
-              </>
-            )}
-          </button>
-        </div>
-      </header>
-
-      <div id="menuOverlay" ref={overlayRef} className={open ? 'open' : ''}>
-        <button
-          className="menu-close"
-          type="button"
-          aria-label="Tutup menu"
-          onClick={() => setOpen(false)}
-        >
-          ×
-        </button>
-        <nav onClick={() => setOpen(false)}>
-          {MENU_LINKS.map((l) => (
-            <Link key={l.href + l.label} href={l.href}>
-              {l.label} <small>{l.num}</small>
-            </Link>
-          ))}
-        </nav>
-        <p
-          style={{
-            fontWeight: 400,
-            fontSize: '12.5px',
-            letterSpacing: '.02em',
-            color: '#C9BBA9',
-          }}
-        >
-          SMK Jayanegara — Jl. Raya Bicak No. 06, Mojokerto • halo@smkjayanegara.sch.id •
-          (0274) 555-018
-        </p>
+            <span className="brand-tag">Handal • Berkarakter</span>
+          </span>
+        </Link>
       </div>
-    </>
+      <div className="h-right">
+        <Link className="pill grad hide-m magnet" href="/ppdb">
+          PPDB 2026/2027 ↗
+        </Link>
+        <button
+          ref={btnRef}
+          className="pill menu-pill magnet"
+          id="menuBtn"
+          type="button"
+          aria-label={open ? 'Tutup menu' : 'Buka menu'}
+          aria-expanded={open}
+          aria-controls="menuDrop"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? (
+            <>
+              tutup <span style={{ fontSize: 18 }}>×</span>
+            </>
+          ) : (
+            <>
+              Menu <span style={{ fontSize: 17, lineHeight: 1 }}>≡</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      <nav
+        id="menuDrop"
+        ref={dropRef}
+        className={`menu-drop${open ? ' open' : ''}`}
+        aria-label="Menu utama"
+      >
+        {MENU_LINKS.map((l) => (
+          <Link key={l.href + l.label} href={l.href} onClick={() => setOpen(false)}>
+            <span className="md-num">{l.num}</span>
+            <span className="md-label">{l.label}</span>
+            {l.tag ? <span className="md-tag">{l.tag}</span> : null}
+            <span className="md-arrow" aria-hidden="true">→</span>
+          </Link>
+        ))}
+        <p className="md-contact">
+          SMK Jayanegara — Jl. Raya Bicak No. 06, Mojokerto
+          <br />
+          halo@smkjayanegara.sch.id • (0274) 555-018
+        </p>
+      </nav>
+    </header>
   );
 }

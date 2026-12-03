@@ -68,20 +68,6 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
 .btn small { font-weight: 400; opacity: 0.85; }
 .menu-btn { min-width: 44px; }
 
-/* menu overlay */
-.menu-overlay {
-  position: fixed; inset: 0; z-index: 90; background: #171310; color: #fff;
-  display: none; flex-direction: column; padding: 24px var(--gutter);
-  overflow-y: auto;
-}
-.menu-overlay.open { display: flex; }
-.menu-overlay a {
-  display: block; padding: 14px 0; font-size: clamp(28px, 6vw, 54px);
-  font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.12);
-}
-.menu-overlay a span { color: var(--peach2); font-size: 0.5em; margin-right: 14px; vertical-align: middle; }
-.menu-close { align-self: flex-end; background: none; border: 1px solid rgba(255,255,255,0.4); color: #fff; border-radius: 999px; min-width: 44px; min-height: 44px; font-size: 18px; cursor: pointer; }
-
 /* ---------- hero / slogan ---------- */
 .hero { text-align: center; padding-top: clamp(48px, 7vw, 96px); }
 .ppdb-badge {
@@ -97,12 +83,6 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
   animation: gradShift 7s ease-in-out infinite alternate;
 }
 @keyframes gradShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-.inline-photo {
-  display: inline-block; vertical-align: middle; width: clamp(120px, 22vw, 260px);
-  height: 0.72em; border-radius: 999px; overflow: hidden; border: 3px solid #fff;
-  box-shadow: 0 10px 30px rgba(23, 19, 16, 0.18); margin: 0 0.08em;
-}
-.inline-photo img { width: 100%; height: 100%; object-fit: cover; }
 .slogan-note { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 .slogan-note span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13px; font-weight: 600; min-height: 36px; display: inline-flex; align-items: center; }
 .slogan-note span.hot {
@@ -329,7 +309,6 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
   .brand-name { font-size: 16px; }
   .brand-mark { width: 40px; height: 40px; }
   .giant { font-size: clamp(44px, 15vw, 64px); }
-  .inline-photo { width: 96px; }
   .major-body, .form-card, .admin-card { padding: 20px; }
   .stats { gap: 10px; }
   .stat { padding: 18px 12px; }
@@ -381,12 +360,18 @@ img{display:block; max-width:100%}
 /* SCROLL PROGRESS */
 #progress{position:fixed; top:0; left:0; right:0; height:3px; background:var(--grad); transform:scaleX(0); transform-origin:left; z-index:1200}
 
-/* CURSOR */
-#cursor,#cursorRing{position:fixed; top:0; left:0; pointer-events:none; z-index:9999; border-radius:50%; transform:translate(-50%,-50%)}
-#cursor{width:12px; height:12px; background:var(--red)}
-#cursorRing{width:42px; height:42px; border:1.5px solid rgba(252,42,13,.65); transition:width .45s var(--ease-smooth),height .45s var(--ease-smooth),background .45s var(--ease-smooth),border-color .45s}
-#cursorRing.grow{width:84px; height:84px; background:rgba(254,159,93,.18)}
+/* CURSOR — dot + ring digerakkan via transform (JS), bukan left/top */
+#cursor,#cursorRing{position:fixed; top:0; left:0; pointer-events:none; z-index:9999; border-radius:50%; will-change:transform,opacity; opacity:0; transition:opacity .3s ease}
+#cursor{width:10px; height:10px; background:var(--red); box-shadow:0 0 0 4px rgba(252,42,13,.14)}
+#cursorRing{width:40px; height:40px; border:1.5px solid rgba(252,42,13,.65); transition:width .35s var(--ease-smooth),height .35s var(--ease-smooth),background .35s var(--ease-smooth),border-color .35s var(--ease-smooth)}
+#cursorRing.grow{width:72px; height:72px; background:rgba(254,159,93,.22); border-color:rgba(252,42,13,.9)}
+#cursorRing.cursor-text{width:3px; height:28px; border-radius:4px; background:var(--red); border-color:transparent}
+#cursorRing.cursor-down{width:30px; height:30px; background:rgba(254,159,93,.3)}
 @media(pointer:coarse){#cursor,#cursorRing{display:none}}
+/* Kursor sistem disembunyikan hanya saat kursor kustom aktif (pointer halus) */
+html.has-custom-cursor, html.has-custom-cursor a, html.has-custom-cursor button,
+html.has-custom-cursor input, html.has-custom-cursor select, html.has-custom-cursor textarea,
+html.has-custom-cursor label{cursor:none}
 
 /* LOADER */
 #loader{position:fixed; inset:0; background:var(--bg); z-index:10000; display:flex; align-items:center; justify-content:center; flex-direction:column}
@@ -416,13 +401,6 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .pill.menu-pill{background:var(--ink); color:#FFF6EC; border-color:var(--ink)}
 @media(max-width:760px){.brand-divider{display:none}}
 @media(max-width:640px){header{top:12px; border-radius:16px; padding:8px 9px 8px 8px; gap:10px} .pill.hide-m{display:none} .brand{gap:10px; padding-right:2px} .brand-mark{width:42px;height:42px; border-radius:12px} .brand-mark svg{width:25px;height:25px} .brand-name{font-size:15px} .brand-eyebrow{font-size:8px; letter-spacing:.22em; margin-bottom:4px} .brand-eyebrow::after{display:none} .brand-tag{font-size:8.5px; letter-spacing:.15em; margin-top:5px} .pill{padding:9px 15px; font-size:13px; min-height:40px}}
-
-/* MENU OVERLAY */
-#menuOverlay{position:fixed; inset:0; background:#211109; color:#FFF6EC; z-index:950; padding:120px var(--gutter) 40px; display:none; flex-direction:column; justify-content:space-between; gap:40px; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
-#menuOverlay.open{display:flex}
-#menuOverlay nav a{font-family:var(--sans); font-weight:700; font-size:clamp(34px,7vw,68px); line-height:1.15; letter-spacing:-.015em; text-transform:uppercase; display:flex; justify-content:space-between; align-items:baseline; gap:24px; border-top:1px solid rgba(255,246,236,.2); padding:22px 0; transition:opacity .4s,transform .6s var(--ease-smooth)}
-#menuOverlay nav a small{font-family:var(--sans); font-size:13px; font-weight:500; letter-spacing:.06em; color:var(--tang)}
-#menuOverlay nav a:hover{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
 
 /* HERO */
 .hero{padding:158px var(--gutter) 24px; position:relative; overflow:hidden}
@@ -454,9 +432,6 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .g-row1{font-size:clamp(54px,12.5vw,168px)}
 .g-row2{font-size:clamp(36px,9.6vw,128px)}
 @keyframes gradSlide{to{background-position:260% 0}}
-.inline-photo{width:clamp(74px,13vw,176px); height:.62em; border-radius:999px; overflow:hidden; flex-shrink:0; display:inline-block; position:relative; box-shadow:0 14px 30px rgba(252,42,13,.28); border:3px solid #fff; will-change:transform,width}
-.inline-photo img{width:100%; height:100%; object-fit:cover; display:block}
-.inline-photo::after{content:"✦ SEKOLAH KAMI"; position:absolute; left:50%; bottom:7px; transform:translateX(-50%); background:#fff; color:var(--ink); font-size:8px; font-weight:700; letter-spacing:.12em; padding:4px 8px; border-radius:999px; white-space:nowrap; line-height:1}
 .g-spark{color:var(--red); font-size:.38em; display:inline-block; line-height:1; will-change:transform}
 .slogan-underline{width:min(620px,72vw); margin:14px auto 0; display:block; overflow:visible}
 .slogan-underline path{stroke:var(--red); stroke-width:5; fill:none; stroke-linecap:round}
@@ -487,7 +462,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .pathway .pw-txt b em{font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
 .pathway .pw-txt span{display:block; font-size:12.5px; line-height:1.6; color:var(--muted); margin-top:4px}
 .pathway .pw-arr{width:42px; height:42px; border-radius:50%; background:#FFF1E2; color:var(--red); display:grid; place-items:center; font-size:18px; flex-shrink:0}
-@media(max-width:760px){.slogan-meta{grid-template-columns:1fr; text-align:center} .slogan-actions{align-items:stretch} .pathways{grid-template-columns:1fr} .slogan-stage{padding-top:74px} .orbit-badge{width:68px; height:68px; right:6px; top:0} .orbit-badge .ob-core{inset:19px; font-size:13px} .orbit-badge .ob-spin text{font-size:10px} .g-row2{padding-left:0} .inline-photo::after{display:none}}
+@media(max-width:760px){.slogan-meta{grid-template-columns:1fr; text-align:center} .slogan-actions{align-items:stretch} .pathways{grid-template-columns:1fr} .slogan-stage{padding-top:74px} .orbit-badge{width:68px; height:68px; right:6px; top:0} .orbit-badge .ob-core{inset:19px; font-size:13px} .orbit-badge .ob-spin text{font-size:10px} .g-row2{padding-left:0}}
 @media(max-width:420px){.g-row1{font-size:clamp(48px,14vw,64px)} .g-row2{font-size:clamp(31px,9.2vw,44px)} .hero-eyebrow span.txt{letter-spacing:.18em; font-size:10px; white-space:normal}}
 .hero-img{border-radius:24px; overflow:hidden; position:relative}
 .hero-img img{width:100%; height:118%; object-fit:cover; will-change:transform}
@@ -979,7 +954,6 @@ img,svg,video,iframe{max-width:100%}
   .pill{padding:8px 13px; font-size:12.5px}
   .g-row1{font-size:clamp(42px,13.5vw,54px)}
   .g-row2{font-size:clamp(27px,8.8vw,36px)}
-  .inline-photo{width:clamp(58px,15vw,74px)}
   .hero-eyebrow .eline{display:none}
   .camp-small{height:158px}
   .marquee-track{font-size:15px}
@@ -988,8 +962,6 @@ img,svg,video,iframe{max-width:100%}
 
 /* Layar pendek / landscape HP: menu & hero tidak kepotong */
 @media(max-height:540px){
-  #menuOverlay{padding-top:84px; justify-content:flex-start}
-  #menuOverlay nav a{font-size:clamp(24px,5.5vh,34px); padding:12px 0}
   .hero{padding-top:110px}
   #lightbox{padding-top:64px}
   #lbImg{max-height:52vh}
@@ -1037,4 +1009,53 @@ section { padding: 0; }
 }
 @media (max-width: 800px) {
   .stat { min-height: 132px; padding: 22px 14px; }
+}
+
+/* ================= BATCH: logo header + menu dropdown + hero background ================= */
+
+/* Logo resmi sekolah di header — menggantikan kotak gradien topi toga.
+   Logo berupa lingkaran (latar transparan), jadi tampil sebagai lencana. */
+.brand-logo{width:50px; height:50px; flex-shrink:0; border-radius:50%; object-fit:cover; background:#fff; box-shadow:0 10px 22px rgba(252,42,13,.18)}
+@media(max-width:640px){.brand-logo{width:42px; height:42px}}
+
+/* Menu dropdown kaca di bawah header — menggantikan overlay fullscreen. */
+.menu-drop{position:absolute; top:calc(100% + 10px); right:12px; z-index:960; width:min(340px, calc(100vw - 32px)); background:rgba(255,255,255,.93); -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4); border:1px solid rgba(33,17,9,.1); border-radius:20px; box-shadow:0 24px 60px rgba(33,17,9,.18); padding:10px; opacity:0; transform:translateY(-10px) scale(.98); transform-origin:top right; visibility:hidden; transition:opacity .3s var(--ease-smooth), transform .45s var(--ease-smooth), visibility 0s linear .3s}
+.menu-drop.open{opacity:1; transform:none; visibility:visible; transition:opacity .3s var(--ease-smooth), transform .45s var(--ease-smooth)}
+.menu-drop a{display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px; font-weight:700; font-size:16px; text-decoration:none; min-height:48px; transition:background .3s var(--ease-smooth)}
+.menu-drop a:hover{background:#FFF1E2}
+.menu-drop a:hover .md-label{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.md-num{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--red); width:24px; flex-shrink:0}
+.md-label{flex:1}
+.md-tag{font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:#FFF1E2; color:var(--red); padding:4px 9px; border-radius:999px}
+.md-arrow{color:var(--muted); font-size:15px; transition:transform .35s var(--ease-smooth), color .3s}
+.menu-drop a:hover .md-arrow{transform:translateX(3px); color:var(--red)}
+.md-contact{margin:6px 6px 2px; padding:12px 8px 6px; border-top:1px solid var(--line); font-size:12px; line-height:1.8; color:var(--muted)}
+@media(max-width:640px){.menu-drop{left:8px; right:8px; width:auto; top:calc(100% + 8px)}}
+
+/* Hero background: foto sekolah tipis di belakang headline, memudar ke bawah
+   supaya tidak mengganggu konten di bawah slogan. Overlay krem menjaga teks
+   tetap sangat terbaca (lebih kuat di sisi kiri/atas). */
+.hero-bg{position:absolute; top:0; left:0; right:0; height:660px; z-index:0; overflow:hidden; pointer-events:none; -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%); mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
+.hero-bg img{width:100%; height:100%; object-fit:cover; object-position:center 28%; opacity:.22; filter:blur(2px) saturate(1.05); transform:scale(1.07)}
+.hero-bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,249,241,.86) 0%, rgba(255,249,241,.58) 42%, rgba(255,249,241,.84) 80%, var(--bg) 100%), linear-gradient(90deg, rgba(255,249,241,.88) 0%, rgba(255,249,241,.45) 50%, rgba(255,249,241,.8) 100%)}
+@media(max-width:760px){.hero-bg{height:560px}}
+@media(max-width:480px){.hero-bg{height:520px}}
+
+/* ================= BATCH: polish mobile (tetap 1 frontend) ================= */
+/* HP sangat kecil (≤380px): headline & header dipadatkan supaya tidak meluap. */
+@media(max-width:380px){
+  .brand-logo{width:38px; height:38px}
+  .hero-eyebrow span.txt{font-size:9px; letter-spacing:.14em}
+  .g-row1{font-size:clamp(40px,13vw,54px)}
+  .g-row2{font-size:clamp(28px,8.6vw,36px)}
+  .orbit-badge{width:56px; height:56px}
+  .orbit-badge .ob-core{inset:15px; font-size:12px}
+  .slogan-stage{padding-top:60px}
+}
+/* HP (≤480px): teks penjelas & judul section dirampingkan, tombol tetap lega. */
+@media(max-width:480px){
+  .slogan-meta p{font-size:14.5px; line-height:1.85}
+  .slogan-actions .btn-hero{padding:15px 18px}
+  .sec-head h2{font-size:clamp(32px,9vw,40px)}
+  .statement h2{font-size:clamp(26px,8vw,32px)}
 }
