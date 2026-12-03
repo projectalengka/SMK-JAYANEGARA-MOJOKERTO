@@ -13,7 +13,7 @@ const MENU_LINKS = [
   { href: '/', label: 'Beranda', num: '01' },
   { href: '/#tentang', label: 'Tentang', num: '02' },
   { href: '/#jurusan', label: 'Jurusan', num: '03' },
-  { href: '/#galeri', label: 'Galeri', num: '04' },
+  { href: '/#galeri-jurusan', label: 'Galeri', num: '04' },
   { href: '/ppdb', label: 'PPDB', num: '05' },
   { href: '/admin', label: 'Administrator', num: '06', tag: 'Login' },
 ];
@@ -84,6 +84,7 @@ export default function Header({ logoUrl }) {
           id="menuBtn"
           type="button"
           aria-label={open ? 'Tutup menu' : 'Buka menu'}
+          data-cursor-label={open ? 'Tutup' : 'Menu'}
           aria-expanded={open}
           aria-controls="menuDrop"
           onClick={() => setOpen((o) => !o)}

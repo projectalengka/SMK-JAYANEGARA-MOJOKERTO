@@ -335,7 +335,10 @@ export default function Motion() {
           opacity: 1,
           stagger: 0.04,
           ease: 'none',
-          scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 62%', scrub: 0.8 },
+          // Bukan scrub: halaman statement setinggi layar + snap membuat
+          // scrub tidak pernah mencapai akhir sehingga kata terakhir
+          // tertinggal pucat. Sekali terlihat, semua kata menyala penuh.
+          scrollTrigger: { trigger: '.statement', start: 'top 75%', once: true },
         });
       }
 

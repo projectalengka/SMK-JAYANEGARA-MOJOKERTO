@@ -29,7 +29,7 @@ export default function Footer() {
       <div>
         Jelajahi
         <br />
-        <Link href="/#jurusan">Jurusan</Link> • <Link href="/#galeri">Galeri</Link> •{' '}
+        <Link href="/#jurusan">Jurusan</Link> • <Link href="/#galeri-jurusan">Galeri</Link> •{' '}
         <Link href="/ppdb">PPDB</Link> • <Link href="/admin">Administrator</Link>
       </div>
     </footer>
