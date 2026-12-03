@@ -12,7 +12,7 @@ const WA_SVG = (
   </svg>
 );
 
-export default function PpdbForm({ waNumber }) {
+export default function PpdbForm({ waNumber, formTitle }) {
   const [form, setForm] = useState({
     name: '',
     origin: '',
@@ -40,26 +40,40 @@ export default function PpdbForm({ waNumber }) {
     lines.push('');
     lines.push('Mohon info langkah selanjutnya. Terima kasih.');
     // Simpan ke database kalau Supabase dikonfigurasi (tidak menghalangi WA).
-    try {
-      const majorCode = jur.startsWith('DKV') ? 'DKV' : jur.startsWith('TKR') ? 'TKR' : 'BELUM';
-      const res = await fetch('/api/ppdb', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: nama, origin_school: asal, major_code: majorCode, message: pesan }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.saved) setStatus('✓ Pendaftaran tersimpan. Lanjutkan ke WhatsApp untuk mengirim pesan ke panitia.');
-      else setStatus('Pendaftaran tidak tersimpan ke database (Supabase belum dikonfigurasi) — tetap lanjut ke WhatsApp.');
-    } catch {
-      setStatus('Tidak bisa menyimpan ke database — tetap lanjut ke WhatsApp.');
+    // Pilihan "Belum menentukan" TIDAK dikirim ke API: API hanya menerima
+    // DKV/TKR, jadi pengiriman itu selalu gagal dan pesannya menyesatkan
+    // ("Supabase belum dikonfigurasi"). Pendaftar yang belum menentukan
+    // jurusan tetap lanjut ke WhatsApp untuk bertanya dulu.
+    const majorCode = jur.startsWith('DKV') ? 'DKV' : jur.startsWith('TKR') ? 'TKR' : 'BELUM';
+    if (majorCode === 'BELUM') {
+      setStatus('Pilihan jurusan belum ditentukan — pendaftaran tidak disimpan ke database, lanjut ke WhatsApp untuk bertanya dulu.');
+    } else {
+      try {
+        const res = await fetch('/api/ppdb', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: nama, origin_school: asal, major_code: majorCode, message: pesan }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.saved) setStatus('✓ Pendaftaran tersimpan. Lanjutkan ke WhatsApp untuk mengirim pesan ke panitia.');
+        else setStatus(`Pendaftaran tidak tersimpan ke database (${json.error || 'gagal menyimpan'}) — tetap lanjut ke WhatsApp.`);
+      } catch {
+        setStatus('Tidak bisa menyimpan ke database — tetap lanjut ke WhatsApp.');
+      }
     }
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
   }
 
+  // Judul form: bagian setelah " — " tetap ber-gradasi orange seperti semula.
+  const titleParts = (formTitle || 'Formulir Singkat — Kirim via WhatsApp').split(' — ');
+
   return (
     <>
       <h3>
-        Formulir Singkat — <span className="grad">Kirim via WhatsApp</span>
+        {titleParts[0]}
+        {titleParts[1] ? (
+          <> — <span className="grad">{titleParts.slice(1).join(' — ')}</span></>
+        ) : null}
       </h3>
       <form className="pform" id="ppdbForm" onSubmit={submit}>
         <div>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { getSiteData, WA_CHAT_MESSAGE, waLink } from '../../lib/data';
+import { getSiteData, WA_CHAT_MESSAGE, waLink, titleLines, capWord } from '../../lib/data';
 import PpdbForm from './PpdbForm';
 
 export const revalidate = 60;
@@ -18,6 +18,13 @@ export default async function PpdbPage() {
   const s = data.settings;
   const ppdb = data.ppdb;
   const wa = waLink(s.whatsapp_number, WA_CHAT_MESSAGE);
+  const schoolShort = capWord((s.school_name || 'SMK Jayanegara').replace(/^SMK\s*/i, '').trim() || 'Jayanegara');
+  const sloganTitle = (s.slogan || 'HANDAL BERKARAKTER').split(/\s+/).filter(Boolean).map(capWord).join(' • ');
+  const majorNames = data.majors.map((m) => `${m.code} — ${m.name}`).join(' & ');
+  const pageTitleLines = titleLines(ppdb.page_title);
+  const ctaTitleLines = titleLines(ppdb.cta_title);
+  // Kata angka 1-10 untuk judul langkah ("Empat Langkah…").
+  const numWord = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh'][data.ppdbSteps.length] || String(data.ppdbSteps.length);
 
   return (
     <main>
@@ -26,28 +33,27 @@ export default async function PpdbPage() {
           <Link className="gback" href="/" style={{ background: 'var(--ink)', color: '#FFF6EC' }}>
             ← Kembali
           </Link>
-          <span className="gtitle">PPDB — SMK Jayanegara</span>
-          <span className="ppage-badge">GELOMBANG 1 DIBUKA</span>
+          <span className="gtitle">PPDB — SMK {schoolShort}</span>
+          <span className="ppage-badge">{ppdb.is_open ? `${ppdb.wave_name} Dibuka`.toUpperCase() : 'PENDAFTARAN DITUTUP'}</span>
         </div>
         <div className="ppage-body">
           <div className="ppage-head">
-            <span className="kicker">( PPDB 2026/2027 — Penerimaan Peserta Didik Baru )</span>
+            <span className="kicker">( {ppdb.title} — Penerimaan Peserta Didik Baru )</span>
             <h2>
-              Daftar di
-              <br />
-              <span className="grad">Jayanegara</span>
+              {pageTitleLines.map((l, i, arr) => (
+                <span key={i}>
+                  {i === 0 ? l : <span className="grad">{l}</span>}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))}
             </h2>
-            <p>
-              Satu halaman khusus untuk semua info pendaftaran — jadwal, syarat, langkah daftar,
-              sampai tombol WhatsApp ke panitia. Isi formulir singkat di bawah, pesanmu langsung
-              tersusun rapi dan terkirim ke WA panitia.
-            </p>
+            <p>{ppdb.page_intro}</p>
           </div>
 
           <div className="ppage-info">
             <div className="pinfo">
               <b>
-                Gelombang <em>1</em>
+                Gelombang <em>{(ppdb.wave_name || 'Gelombang 1').replace(/^Gelombang\s*/i, '')}</em>
               </b>
               <span>
                 {ppdb.wave_period_long}. Gelombang 2 dibuka jika kuota masih tersedia.
@@ -58,8 +64,7 @@ export default async function PpdbPage() {
                 <em>{ppdb.quota}</em> Siswa
               </b>
               <span>
-                Kuota total untuk dua jurusan: DKV — Desain Komunikasi Visual &amp; TKR — Teknik
-                Kendaraan Ringan.
+                Kuota total untuk dua jurusan: {majorNames}.
               </span>
             </div>
             <div className="pinfo">
@@ -76,7 +81,7 @@ export default async function PpdbPage() {
           <div className="ppage-grid">
             <div className="pcard">
               <h3>
-                Empat Langkah <span className="grad">Pendaftaran</span>
+                {numWord} Langkah <span className="grad">Pendaftaran</span>
               </h3>
               <ol className="psteps">
                 {data.ppdbPageSteps.map((st) => (
@@ -100,15 +105,14 @@ export default async function PpdbPage() {
                 ))}
               </ul>
               <p style={{ fontSize: '13.5px', lineHeight: 1.8, marginTop: 18, color: 'rgba(255,243,230,.75)' }}>
-                Beasiswa prestasi &amp; afirmasi tersedia — tanyakan ketersediaannya langsung ke
-                panitia lewat WhatsApp.
+                {ppdb.scholarship_note}
               </p>
             </div>
           </div>
 
           <div className="ppage-grid">
             <div className="pcard">
-              <PpdbForm waNumber={s.whatsapp_number} />
+              <PpdbForm waNumber={s.whatsapp_number} formTitle={ppdb.form_title} />
             </div>
             <div>
               <figure className="hero-img" style={{ borderRadius: 26, height: 300 }}>
@@ -120,20 +124,20 @@ export default async function PpdbPage() {
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
                 <figcaption>
-                  ✦ <b>SMK Jayanegara</b> — Handal • Berkarakter
+                  ✦ <b>SMK {schoolShort}</b> — {sloganTitle}
                 </figcaption>
               </figure>
               <div className="ppage-cta">
                 <div>
                   <h3>
-                    Masih Ragu?
-                    <br />
-                    Ngobrol Dulu.
+                    {ctaTitleLines.map((l, i, arr) => (
+                      <span key={i}>
+                        {l}
+                        {i < arr.length - 1 && <br />}
+                      </span>
+                    ))}
                   </h3>
-                  <p>
-                    Panitia siap menjawab soal jurusan, biaya, beasiswa, dan jadwal — tanpa wajib
-                    langsung daftar.
-                  </p>
+                  <p>{ppdb.cta_text}</p>
                 </div>
                 <a href={wa} target="_blank" rel="noopener noreferrer">
                   <button className="btn-white magnet" type="button">

@@ -1,19 +1,48 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { getSiteData, WA_CHAT_MESSAGE, waLink } from '../lib/data';
+import { getSiteData, WA_CHAT_MESSAGE, waLink, gradWord, titleLines, capWord } from '../lib/data';
 import Showcase from './components/Showcase';
 import Majors from './components/Majors';
 import LifeViewer from './components/LifeViewer';
 
 export const revalidate = 60; // segarkan data Supabase paling cepat tiap 60 detik
 
-const MARQUEE_ITEMS = [
-  'Pendaftaran Dibuka',
-  'PPDB 2026/2027',
-  'DKV — Desain Komunikasi Visual',
-  'TKR — Teknik Kendaraan Ringan',
-  'Open House — Sabtu, 12 Des 2026',
-];
+// Kata angka 1-10 untuk judul ("Empat Langkah…") supaya tetap berbahasa.
+function numWord(n) {
+  return ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh'][n] || String(n);
+}
+
+// Tanggal "2026-12-12" -> "Sabtu, 12 Des 2026" (tengah hari supaya aman zona waktu).
+function longDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(`${dateStr}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return String(dateStr);
+  return d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+}
+function shortDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(`${dateStr}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return String(dateStr);
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// Render judul multi-baris (teks dipisah \n) jadi baris-baris .rl dengan
+// kata gradasi orange pada kata yang ditentukan.
+function HeadingLines({ text, gradWords = [] }) {
+  return (
+    <>
+      {titleLines(text).map((line, i) => {
+        let html = line;
+        for (const w of gradWords) html = gradWord(html, w);
+        return (
+          <span className="rl" key={i}>
+            <span dangerouslySetInnerHTML={{ __html: html }} />
+          </span>
+        );
+      })}
+    </>
+  );
+}
 
 function Chars({ word }) {
   return (
@@ -36,6 +65,22 @@ export default async function Home() {
   const ppdb = data.ppdb;
   const wa = waLink(s.whatsapp_number, WA_CHAT_MESSAGE);
 
+  // Slogan dari settings (bisa diedit di admin) — kata pertama & sisanya.
+  const sloganWords = (s.slogan || 'HANDAL BERKARAKTER').split(/\s+/).filter(Boolean);
+  const slogan1 = sloganWords[0] || 'HANDAL';
+  const slogan2 = sloganWords.slice(1).join(' ') || 'BERKARAKTER';
+  const schoolShort = capWord((s.school_name || 'SMK Jayanegara').replace(/^SMK\s*/i, '').trim() || 'Jayanegara');
+  const majorCodes = data.majors.map((m) => m.code).join(' • ');
+  const waveShort = (ppdb.wave_name || 'Gelombang 1').replace(/^Gelombang\s*/i, '');
+  // Marquee disusun dari data PPDB + jurusan (bisa diedit di admin),
+  // bukan daftar hardcode lagi.
+  const marqueeItems = [
+    ppdb.is_open ? 'Pendaftaran Dibuka' : 'Pendaftaran Ditutup',
+    ppdb.title,
+    ...data.majors.map((m) => `${m.code} — ${m.name}`),
+    `Open House — ${longDate(ppdb.open_house_date)}`,
+  ].filter(Boolean);
+
   return (
     <main>
       {/* HALAMAN 1 — HERO */}
@@ -47,14 +92,12 @@ export default async function Home() {
         <div className="hero-in">
           <div className="hero-eyebrow" id="heroEyebrow">
             <span className="eline" aria-hidden="true" />
-            <span className="txt">
-              SMK <b>Jayanegara</b> — Sekolah Kejuruan Mojokerto
-            </span>
+            <span className="txt">{s.hero_eyebrow}</span>
             <span className="eline" aria-hidden="true" />
           </div>
           <div className="hero-ppdb-row" id="heroPpdbRow">
             <Link className="ppdb-badge magnet" href="/ppdb">
-              <i aria-hidden="true" /> PPDB 2026/2027 <em>— Gelombang 1 Dibuka ↗</em>
+              <i aria-hidden="true" /> {ppdb.title} <em>— {ppdb.wave_name} {ppdb.is_open ? 'Dibuka' : 'Ditutup'} ↗</em>
             </Link>
           </div>
 
@@ -65,21 +108,21 @@ export default async function Home() {
                   <path id="obCircle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
                 </defs>
                 <text>
-                  <textPath href="#obCircle">Handal • Berkarakter • Jayanegara • </textPath>
+                  <textPath href="#obCircle">{capWord(slogan1)} • {capWord(slogan2)} • {schoolShort} • </textPath>
                 </text>
               </svg>
               <span className="ob-core">✦</span>
             </div>
-            <h1 className="giant" aria-label="Handal Berkarakter — slogan SMK Jayanegara">
+            <h1 className="giant" aria-label={`${s.slogan} — slogan SMK Jayanegara`}>
               <span className="g-row g-row1" id="gRow1">
                 <span className="word word-solid" aria-hidden="true">
-                  <Chars word="HANDAL" />
+                  <Chars word={slogan1} />
                 </span>
                 <span className="g-spark" aria-hidden="true">✦</span>
               </span>
               <span className="g-row g-row2" id="gRow2">
                 <span className="word word-grad" aria-hidden="true">
-                  <Chars word="BERKARAKTER" />
+                  <Chars word={slogan2} />
                 </span>
               </span>
             </h1>
@@ -88,56 +131,44 @@ export default async function Home() {
             </svg>
             <div className="slogan-note" aria-hidden="true">
               <span className="hot">✦ Slogan Sekolah</span>
-              <span>Terampil Berkarya</span>
-              <span>Disiplin Berkarakter</span>
+              <span>{s.hero_note1}</span>
+              <span>{s.hero_note2}</span>
             </div>
           </div>
 
           <div className="slogan-meta" id="sloganMeta">
-            <p>
-              Bukan sekadar kata di dinding — <b>Handal</b> berarti tangan yang terampil berkarya,{' '}
-              <b className="grad-t">Berkarakter</b> berarti sikap yang siap dipercaya. Di Jayanegara,
-              keduanya dilatih setiap hari: praktik nyata di studio &amp; bengkel, dibimbing mentor industri.
-            </p>
+            <p dangerouslySetInnerHTML={{ __html: s.hero_intro }} />
             <div className="slogan-actions">
               <Link className="btn-hero primary magnet" href="/ppdb">
                 <span>Daftar PPDB Sekarang</span>
-                <small>Gel. 1 ↗</small>
+                <small>Gel. {waveShort} ↗</small>
               </Link>
               <Link className="btn-hero ghost magnet" href="#jurusan">
-                <span>Jelajahi 2 Jurusan</span>
-                <small>DKV • TKR ↓</small>
+                <span>Jelajahi {data.majors.length} Jurusan</span>
+                <small>{majorCodes} ↓</small>
               </Link>
             </div>
           </div>
 
           <div className="pathways" id="pathways">
-            <Link className="pathway" href="#jurusan">
-              <Image src="/images/dkv.jpg" alt="Siswa DKV praktik desain" width={168} height={168} />
-              <span className="pw-txt">
-                <b>
-                  DKV <em>✦ Kreatif</em>
-                </b>
-                <span>Desain Komunikasi Visual — studio, ilustrasi &amp; fotografi</span>
-              </span>
-              <span className="pw-arr" aria-hidden="true">→</span>
-            </Link>
-            <Link className="pathway" href="#jurusan">
-              <Image src="/images/tkr.jpg" alt="Siswa TKR praktik otomotif" width={168} height={168} />
-              <span className="pw-txt">
-                <b>
-                  TKR <em>✦ Terampil</em>
-                </b>
-                <span>Teknik Kendaraan Ringan — bengkel, mesin &amp; diagnostik</span>
-              </span>
-              <span className="pw-arr" aria-hidden="true">→</span>
-            </Link>
+            {data.majors.map((m) => (
+              <Link className="pathway" href="#jurusan" key={m.code}>
+                <Image src={m.cover_photo_url || '/images/dkv.jpg'} alt={m.photo_alt || m.name} width={168} height={168} />
+                <span className="pw-txt">
+                  <b>
+                    {m.code} <em>✦ {m.pathway_tag}</em>
+                  </b>
+                  <span>{m.pathway_text}</span>
+                </span>
+                <span className="pw-arr" aria-hidden="true">→</span>
+              </Link>
+            ))}
           </div>
 
           <div className="hero-meta">
             <span>Scroll untuk menjelajah ↓</span>
-            <span>Handal • Berkarakter</span>
-            <span>©2026 SMK Jayanegara</span>
+            <span>{capWord(slogan1)} • {capWord(slogan2)}</span>
+            <span>©{new Date().getFullYear()} SMK {schoolShort}</span>
           </div>
         </div>
       </section>
@@ -152,7 +183,7 @@ export default async function Home() {
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track" id="mqTrack">
           {[0, 1].map((half) =>
-            MARQUEE_ITEMS.map((item) => (
+            marqueeItems.map((item) => (
               <span key={`${half}-${item}`}>
                 {item} <em>✦</em>
               </span>
@@ -185,20 +216,10 @@ export default async function Home() {
           <div>
             <span className="kicker">( 02 — Kampus )</span>
             <h2>
-              <span className="rl">
-                <span>Jelajahi</span>
-              </span>
-              <span className="rl">
-                <span>
-                  Sekolah <span className="grad">Kita</span>
-                </span>
-              </span>
+              <HeadingLines text={s.campus_title} gradWords={['Kita']} />
             </h2>
           </div>
-          <p>
-            Gedung utama, ruang kelas, dan lapangan — tiga sisi SMK Jayanegara. Klik foto kecil
-            untuk menukarnya jadi foto utama.
-          </p>
+          <p>{s.campus_intro}</p>
         </div>
         <Showcase photos={data.photos.showcase} />
       </section>
@@ -209,25 +230,10 @@ export default async function Home() {
           <div>
             <span className="kicker">( 03 — Jurusan )</span>
             <h2>
-              <span className="rl">
-                <span>Dua Jurusan,</span>
-              </span>
-              <span className="rl">
-                <span>
-                  Dua <span className="grad">Masa</span>
-                </span>
-              </span>
-              <span className="rl">
-                <span>
-                  <span className="grad">Depan</span>
-                </span>
-              </span>
+              <HeadingLines text={s.jurusan_title} gradWords={['Masa', 'Depan']} />
             </h2>
           </div>
-          <p>
-            Pilih jalurmu: berkarya di industri kreatif bersama DKV, atau menguasai teknologi otomotif
-            bersama TKR. Klik jurusan untuk melihat yang dipelajari &amp; prospek kerjanya.
-          </p>
+          <p>{s.jurusan_intro}</p>
         </div>
         <Majors majors={data.majors} photos={data.photos} />
       </div>
@@ -238,64 +244,50 @@ export default async function Home() {
           <div>
             <span className="kicker">( 04 — Galeri Jurusan )</span>
             <h2>
-              <span className="rl">
-                <span>Intip</span>
-              </span>
-              <span className="rl">
-                <span>Kegiatannya</span>
-              </span>
-              <span className="rl">
-                <span>
-                  <span className="grad">Sendiri</span>
-                </span>
-              </span>
+              <HeadingLines text={s.galeri_title} gradWords={['Sendiri']} />
             </h2>
           </div>
-          <p>
-            Setiap jurusan punya halaman galerinya sendiri — dan gayanya beda. DKV tampil seperti
-            moodboard studio, TKR tampil seperti blueprint bengkel. Klik untuk membuka, ada 4 foto
-            kegiatan di dalamnya.
-          </p>
+          <p>{s.galeri_intro}</p>
         </div>
         <section className="gj-grid">
           <Link className="gj-card light reveal" href="/galeri/dkv" aria-label="Buka galeri kegiatan DKV">
-            <span className="gj-count">4 FOTO ✦</span>
+            <span className="gj-count">{data.photos.dkv.length} FOTO ✦</span>
             <span className="gj-fan">
-              <Image src="/images/dkv.jpg" alt="" width={400} height={300} />
-              <Image src="/images/basket.jpg" alt="" width={400} height={300} />
-              <Image src="/images/dkv-lab.jpg" alt="" width={400} height={300} />
+              {data.photos.dkv.slice(0, 3).map((p) => (
+                <Image key={p.image_url} src={p.image_url} alt="" width={400} height={300} />
+              ))}
             </span>
-            <span className="gj-tag">Galeri DKV — Desain Komunikasi Visual</span>
+            <span className="gj-tag">Galeri DKV — {data.majors.find((m) => m.code === 'DKV')?.name || 'Desain Komunikasi Visual'}</span>
             <h3>
-              Moodboard
-              <br />
-              Studio
+              {titleLines(data.majors.find((m) => m.code === 'DKV')?.gallery_title || 'Moodboard\nStudio').map((l, i, arr) => (
+                <span key={i}>
+                  {l}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))}
             </h3>
-            <p>
-              Polaroid miring, selotip, dan palet warna — galeri rasa papan inspirasi anak desain.
-              Isinya: ilustrasi digital, lab layout, kelas fotografi, dan review karya bareng tim.
-            </p>
+            <p>{data.majors.find((m) => m.code === 'DKV')?.gallery_card_text}</p>
             <span className="gj-open">
               <span className="circ">→</span> Buka Halaman Galeri DKV
             </span>
           </Link>
           <Link className="gj-card dark reveal" href="/galeri/tkr" aria-label="Buka galeri kegiatan TKR">
-            <span className="gj-count">4 FOTO ✦</span>
+            <span className="gj-count">{data.photos.tkr.length} FOTO ✦</span>
             <span className="gj-fan">
-              <Image src="/images/tkr.jpg" alt="" width={400} height={300} />
-              <Image src="/images/dkv-tim.jpg" alt="" width={400} height={300} />
-              <Image src="/images/tkr-mesin.jpg" alt="" width={400} height={300} />
+              {data.photos.tkr.slice(0, 3).map((p) => (
+                <Image key={p.image_url} src={p.image_url} alt="" width={400} height={300} />
+              ))}
             </span>
-            <span className="gj-tag">Galeri TKR — Teknik Kendaraan Ringan</span>
+            <span className="gj-tag">Galeri TKR — {data.majors.find((m) => m.code === 'TKR')?.name || 'Teknik Kendaraan Ringan'}</span>
             <h3>
-              Blueprint
-              <br />
-              Bengkel
+              {titleLines(data.majors.find((m) => m.code === 'TKR')?.gallery_title || 'Blueprint\nBengkel').map((l, i, arr) => (
+                <span key={i}>
+                  {l}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))}
             </h3>
-            <p>
-              Grid teknis, bracket sudut, dan kode spesifikasi — galeri rasa gambar kerja bengkel.
-              Isinya: pemindah tenaga, overhaul mesin, ganti ban, dan sistem rem.
-            </p>
+            <p>{data.majors.find((m) => m.code === 'TKR')?.gallery_card_text}</p>
             <span className="gj-open">
               <span className="circ">→</span> Buka Halaman Galeri TKR
             </span>
@@ -307,9 +299,7 @@ export default async function Home() {
       <section className="snap-page stats-page snap-center" id="stats">
         <div className="stats-head reveal">
           <span className="kicker">( 05 — Statistik )</span>
-          <h2>
-            Jayanegara dalam <span className="grad">Angka</span>
-          </h2>
+          <h2 dangerouslySetInnerHTML={{ __html: gradWord(s.stats_title, 'Angka') }} />
         </div>
         <div className="stats">
           {data.stats.map((st) => (
@@ -325,9 +315,9 @@ export default async function Home() {
           ))}
         </div>
         <div className="stats-foot reveal">
-          <span>Akreditasi A</span>
-          <span>Sejak 1998</span>
-          <span>2 Jurusan — DKV &amp; TKR</span>
+          <span>Akreditasi {s.accreditation}</span>
+          <span>Sejak {s.established_year}</span>
+          <span>{data.majors.length} Jurusan — {majorCodes}</span>
         </div>
       </section>
 
@@ -337,20 +327,10 @@ export default async function Home() {
           <div>
             <span className="kicker">( 06 — Kehidupan )</span>
             <h2>
-              <span className="rl">
-                <span>Hari-Hari</span>
-              </span>
-              <span className="rl">
-                <span>
-                  Di <span className="grad">Jayanegara</span>
-                </span>
-              </span>
+              <HeadingLines text={s.life_title} gradWords={['Jayanegara']} />
             </h2>
           </div>
-          <p>
-            Suasana kelas, ruang praktik, dan lapangan di SMK Jayanegara. Ketuk foto
-            untuk melihatnya lebih dekat — geser strip ke samping untuk menjelajah.
-          </p>
+          <p>{s.life_intro}</p>
         </div>
         <LifeViewer photos={data.photos.kegiatan} />
       </div>
@@ -359,21 +339,14 @@ export default async function Home() {
       <div className="snap-page ppdb-page" id="ppdb">
         <div className="sec-head reveal">
           <div>
-            <span className="kicker">( 07 — PPDB 2026/2027 )</span>
+            <span className="kicker">( 07 — {ppdb.title} )</span>
             <h2>
-              <span className="rl">
-                <span>Empat Langkah</span>
-              </span>
-              <span className="rl">
-                <span>
-                  Masuk <span className="grad">Sini</span>
-                </span>
-              </span>
+              <HeadingLines text={s.ppdb_section_title} gradWords={['Sini']} />
             </h2>
           </div>
           <p>
-            Gelombang 1: 1 Des 2026 — 31 Jan 2027. Kuota 240 siswa untuk DKV &amp; TKR. Beasiswa
-            prestasi &amp; afirmasi tersedia — tanyakan ke panitia.
+            {ppdb.wave_name}: {ppdb.wave_period}. Kuota {ppdb.quota} siswa untuk {majorCodes}.{' '}
+            {ppdb.scholarship_note}
           </p>
         </div>
         <section className="timeline">
@@ -416,13 +389,15 @@ export default async function Home() {
           <span className="cta-kicker">( 09 — Daftar )</span>
           <div>
             <h2>
-              Mulai
-              <br />
-              Dari Sini.
+              {titleLines(s.cta_title).map((l, i, arr) => (
+                <span key={i}>
+                  {l}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))}
             </h2>
             <p>
-              Datang ke Open House — Sabtu, 12 Desember 2026, pukul 08.00–12.00 WIB. Keliling sekolah,
-              coba praktik di studio DKV &amp; bengkel TKR, dan ngobrol langsung dengan guru &amp; siswa.
+              Datang ke Open House — {ppdb.open_house_long}. {s.cta_text}
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -436,9 +411,9 @@ export default async function Home() {
             </a>
           </div>
           <div className="cta-chips">
-            <span>Gelombang 1 Dibuka</span>
-            <span>Kuota 240 Siswa</span>
-            <span>Open House 12 Des 2026</span>
+            <span>{ppdb.is_open ? `${ppdb.wave_name} Dibuka` : 'Pendaftaran Ditutup'}</span>
+            <span>Kuota {ppdb.quota} Siswa</span>
+            <span>Open House {shortDate(ppdb.open_house_date)}</span>
           </div>
         </div>
       </section>
