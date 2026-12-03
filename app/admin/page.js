@@ -43,6 +43,7 @@ const LOCAL_PHOTOS = [
 // Nilai default field settings baru (lihat supabase/migration-admin-upgrade.sql).
 // Dipakai bila baris settings belum punya kolom-kolom ini (migrasi belum dijalankan).
 const SETTINGS_DEFAULTS = {
+  school_logo_url: '/images/logo-sekolah.png',
   stat_students: 864,
   stat_graduates: 92,
   stat_partners: 120,
@@ -98,6 +99,10 @@ export default function AdminPage() {
   // --- Hero: upload ---
   const [heroFile, setHeroFile] = useState(null);
   const [heroUploading, setHeroUploading] = useState(false);
+
+  // --- Logo sekolah: upload ---
+  const [logoFile, setLogoFile] = useState(null);
+  const [logoUploading, setLogoUploading] = useState(false);
 
   // --- Jurusan: form edit per jurusan ---
   const [majorForms, setMajorForms] = useState([]);
@@ -245,11 +250,12 @@ export default function AdminPage() {
       email: settings.email,
       whatsapp_number: settings.whatsapp_number,
       hero_photo_url: settings.hero_photo_url,
+      school_logo_url: settings.school_logo_url,
       established_year: Number(settings.established_year) || 1998,
       accreditation: settings.accreditation,
       updated_at: new Date().toISOString(),
     }).eq('id', 1);
-    if (error) setErr('Gagal menyimpan: ' + error.message);
+    if (error) setErr('Gagal menyimpan: ' + error.message + migrationHint(error));
     else { setMsg('✓ Info umum tersimpan — website sudah diperbarui.'); await revalidateSite(); }
   }
 
@@ -266,6 +272,22 @@ export default function AdminPage() {
       setErr('Gagal mengupload foto hero: ' + (e?.message || e));
     } finally {
       setHeroUploading(false);
+    }
+  }
+
+  async function uploadLogo() {
+    if (!logoFile) { setErr('Pilih dulu file logo yang mau diupload.'); return; }
+    clearNotice();
+    setLogoUploading(true);
+    try {
+      const url = await uploadToStorage(logoFile, 'logos');
+      setSettings((s) => ({ ...s, school_logo_url: url }));
+      setMsg('✓ Logo terupload. Klik “Simpan Perubahan” di bawah supaya logo tersimpan & tampil di header.');
+      setLogoFile(null);
+    } catch (e) {
+      setErr('Gagal mengupload logo: ' + (e?.message || e));
+    } finally {
+      setLogoUploading(false);
     }
   }
 
@@ -652,6 +674,26 @@ export default function AdminPage() {
               </button>
             </div>
             <p className="form-note" style={{ marginTop: 6 }}>Setelah upload, klik “Simpan Perubahan” di bawah supaya foto hero tersimpan &amp; tampil di website.</p>
+          </div>
+          <div className="field">
+            <label>Logo Sekolah (header)</label>
+            {settings.school_logo_url ? (
+              <p style={{ margin: '0 0 8px' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={settings.school_logo_url} alt="Logo sekolah saat ini" style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: '50%', display: 'block', background: '#fff' }} />
+              </p>
+            ) : null}
+            <input value={settings.school_logo_url || ''} onChange={(e) => setSettings({ ...settings, school_logo_url: e.target.value })} placeholder="URL logo sekolah, atau upload file di bawah" />
+          </div>
+          <div className="field">
+            <label>Ganti logo sekolah dengan upload file</label>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              <input type="file" accept="image/*" onChange={(e) => setLogoFile(e.target.files?.[0] || null)} />
+              <button className="btn btn-sm" type="button" onClick={uploadLogo} disabled={logoUploading || !logoFile}>
+                {logoUploading ? '⏳ Mengupload…' : '⬆ Upload Logo'}
+              </button>
+            </div>
+            <p className="form-note" style={{ marginTop: 6 }}>Logo tampil di header website (kiri atas, menggantikan ikon topi toga). Setelah upload, klik “Simpan Perubahan” di bawah supaya logo tersimpan &amp; tampil di website.</p>
           </div>
           <div className="field"><label>Tahun berdiri</label><input type="number" value={settings.established_year} onChange={(e) => setSettings({ ...settings, established_year: e.target.value })} /></div>
           <div className="field"><label>Akreditasi</label><input value={settings.accreditation || ''} onChange={(e) => setSettings({ ...settings, accreditation: e.target.value })} /></div>
