@@ -75,5 +75,5 @@ insert into public.photos (title, caption, category, image_url, sort_order) valu
   ('Roda & Ganti Ban', 'Mengoperasikan tire changer & balancing roda dengan prosedur K3 — sarung tangan, posisi aman, alat terkalibrasi.', 'tkr', '/images/tkr-mesin.jpg', 3),
   ('Sistem Rem', 'Inspeksi kaliper, kampas, dan cakram rem di kendaraan yang terangkat — keselamatan adalah spesifikasi nomor satu.', 'tkr', '/images/tkr-rem.jpg', 4),
   ('Belajar yang interaktif', 'Diskusi kelompok dan laptop jadi alat bantu — guru tetap jadi mentor utamanya.', 'kegiatan', '/images/lab.jpg', 1),
-  ('Praktik, bukan cuma teori', 'Siswa turun langsung mencoba — mengamati, gagal, lalu mencoba lagi sampai bisa.', 'kegiatan', '/images/dkv-foto.jpg', 2),
+  ('Praktik, bukan cuma teori', 'Siswa turun langsung mencoba — mengamati, gagal, lalu mencoba lagi sampai bisa.', 'kegiatan', '/images/siswa.png', 2),
   ('Class Meeting & Basket', 'Persaingan sehat, suporter heboh, dan sportivitas yang dijaga sampai peluit akhir.', 'kegiatan', '/images/kelas.jpg', 3);

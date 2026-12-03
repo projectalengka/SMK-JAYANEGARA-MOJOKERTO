@@ -1,17 +1,12 @@
-import { Poppins } from 'next/font/google';
 import './globals.css';
+// Font Poppins self-hosted via @font-face di globals.css (18 file TTF
+// kiriman user di public/fonts/, weight 100-900 + italic). Tidak lagi
+// memakai next/font/google supaya situs memakai PERSIS file user.
 import { getSiteData } from '../lib/data';
 import Header from './components/Header';
 import Motion from './components/Motion';
 import Cursor from './components/Cursor';
 import Footer from './components/Footer';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-poppins',
-});
 
 export const metadata = {
   title: 'SMK Jayanegara — Handal Berkarakter',
@@ -25,7 +20,7 @@ const WA_SVG_PATH =
 export default async function RootLayout({ children }) {
   const data = await getSiteData();
   return (
-    <html lang="id" className={poppins.variable}>
+    <html lang="id">
       <body>
         <Motion />
         <Cursor />

@@ -323,6 +323,11 @@ export default async function Home() {
             </div>
           ))}
         </div>
+        <div className="stats-foot reveal">
+          <span>Akreditasi A</span>
+          <span>Sejak 1998</span>
+          <span>2 Jurusan — DKV &amp; TKR</span>
+        </div>
       </section>
 
       {/* HALAMAN 7 — KEHIDUPAN SEKOLAH / GALERI */}
@@ -439,6 +444,11 @@ export default async function Home() {
                 Tanya via WhatsApp
               </button>
             </a>
+          </div>
+          <div className="cta-chips">
+            <span>Gelombang 1 Dibuka</span>
+            <span>Kuota 240 Siswa</span>
+            <span>Open House 12 Des 2026</span>
           </div>
         </div>
       </section>
