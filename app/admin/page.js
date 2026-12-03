@@ -240,14 +240,27 @@ export default function AdminPage() {
   // Lenis, sehingga halaman tampak tidak menggulir sama sekali. Karena itu
   // pakai lenis.scrollTo() bila tersedia, fallback ke scrollIntoView.
   // Offset -120 supaya formulir tidak tertutup header lengket (~90px).
+  // Gulir ke formulir edit — dibuat berlapis karena Lenis (smooth scroll
+  // global) bisa membatalkan scroll bawaan: coba lewat Lenis dulu, lalu
+  // VERIFIKASI posisi elemen; bila masih di luar layar, lompat keras
+  // dengan scroll native + paksa state Lenis ke posisi itu.
   function scrollToEdit(el) {
     if (!el) return;
+    const targetTop = () => el.getBoundingClientRect().top + window.scrollY - 120;
     const lenis = typeof window !== 'undefined' ? window.__lenis : null;
     if (lenis && typeof lenis.scrollTo === 'function') {
-      lenis.scrollTo(el, { offset: -120, duration: 1.1 });
+      lenis.scrollTo(el, { offset: -120, duration: 1.0, force: true });
     } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) {
+        const y = targetTop();
+        if (lenis && typeof lenis.scrollTo === 'function') lenis.scrollTo(y, { immediate: true, force: true });
+        window.scrollTo(0, y);
+      }
+    }, 1200);
   }
 
   // Form Edit Foto dirender di bawah semua tabel kategori — tanpa ini,

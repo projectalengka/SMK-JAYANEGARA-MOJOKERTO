@@ -37,7 +37,8 @@ export default function LogoSekolah() {
           {/* Penanda asimetris: satu baut orange di cincin gear — ikut
               berputar bersama gear supaya rotasinya JELAS terlihat meski
               gear-nya simetris dan kecil di layar. */}
-          <circle cx="6829.7" cy="4753" r="600" fill="#FE6400" />
+          <circle cx="6829.7" cy="4753" r="900" fill="#FE6400" />
+          <circle cx="6830.3" cy="8955" r="900" fill="#FE6400" />
           </g>
           <path className="fil2" d="M6689.5 10865.81c0,0 -826.28,-1312.48 -2627.27,-1596.37 -2274.27,-358.49 -1994.71,1823.21 -634.49,1215.21 766.22,-342.48 1903.26,-692.25 3261.76,381.15z" />
           <path className="fil3" d="M6493.88 10899.3c0,0 -956.43,-685.17 -2252.53,-292.04 -1636.68,496.43 -781.34,2000.42 -54.11,1101.4 409.65,-506.42 1066.04,-1141.91 2306.65,-809.37z" />

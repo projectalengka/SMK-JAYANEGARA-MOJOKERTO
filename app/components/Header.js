@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import LogoSekolah from './LogoSekolah';
 
 // Header: floating glass bar, brand memakai logo resmi sekolah (SVG inline
@@ -20,6 +21,10 @@ const MENU_LINKS = [
 
 export default function Header({ settings }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // Di panel admin bar header dibuat solid (tanpa kaca tembus pandang)
+  // supaya isi halaman yang digulir tidak tampak samar di baliknya.
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
   const dropRef = useRef(null);
   const btnRef = useRef(null);
 
@@ -43,7 +48,7 @@ export default function Header({ settings }) {
   }, [open ]);
 
   return (
-    <header id="top">
+    <header id="top" className={isAdmin ? 'header-solid' : undefined}>
       <div className="h-left">
         <Link className="brand" href="/" aria-label="SMK Jayanegara — Handal Berkarakter">
           <LogoSekolah />

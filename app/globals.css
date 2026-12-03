@@ -413,6 +413,7 @@ html.has-custom-cursor label{cursor:none}
 
 /* HEADER — floating glass bar, satu lockup brand yang rapi */
 header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-index:900; display:flex; justify-content:space-between; align-items:center; gap:20px; background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4); border:1px solid rgba(33,17,9,.09); border-radius:20px; padding:15px 24px 15px 26px; box-shadow:0 14px 36px rgba(33,17,9,.08),0 1px 0 rgba(255,255,255,.9) inset}
+header.header-solid{background:#FFF8F1; -webkit-backdrop-filter:none; backdrop-filter:none}
 .h-left,.h-right{display:flex; align-items:center; gap:10px; min-width:0}
 .h-right{flex-shrink:0}
 /* Brand lockup: emblem + nama + slogan jadi SATU kesatuan */
@@ -428,7 +429,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .brand-tag{font-size:9.5px; font-weight:600; letter-spacing:.19em; text-transform:uppercase; color:var(--muted); line-height:1; margin-top:6px; white-space:nowrap}
 /* LOGO RESMI SEKOLAH — SVG inline (LogoSekolah.js) supaya gear & kilau bisa dianimasikan */
 .brand-svg{display:block; height:46px; width:auto; flex-shrink:0}
-.brand-svg .logo-gear{transform-box:fill-box; transform-origin:center; animation:logoGearSpin 8s linear infinite}
+.brand-svg .logo-gear{transform-box:fill-box; transform-origin:center; animation:logoGearSpin 5s linear infinite}
 .brand-svg .logo-shine{animation:logoShine 4s linear infinite}
 @keyframes logoGearSpin{to{transform:rotate(360deg)}}
 @keyframes logoShine{0%{transform:translateX(-32000px)}45%{transform:translateX(138000px)}100%{transform:translateX(138000px)}}
