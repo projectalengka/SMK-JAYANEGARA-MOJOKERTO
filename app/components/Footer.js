@@ -41,7 +41,7 @@ export default function Footer({ settings }) {
         Jelajahi
         <br />
         <Link href="/#jurusan">Jurusan</Link> • <Link href="/#galeri-jurusan">Galeri</Link> •{' '}
-        <Link href="/ppdb">PPDB</Link> • <Link href="/admin">Administrator</Link>
+        <Link href="/ppdb">PPDB</Link>
       </div>
     </footer>
   );

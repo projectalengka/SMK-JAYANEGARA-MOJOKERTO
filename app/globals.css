@@ -382,7 +382,11 @@ html.lenis, html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto !important}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}
-@media(pointer:fine){body, a, button, .jur-head{cursor:none}}
+/* (Aturan lama "body,a,button{cursor:none}" tanpa syarat dihapus 2026-12-04:
+   aturan itu menyembunyikan kursor sistem di SEMUA halaman termasuk /admin,
+   padahal kursor diamond tidak aktif di sana — akibatnya mouse hilang
+   total di panel admin. Kursor sistem kini hanya disembunyikan saat
+   kursor kustom benar-benar aktif, lewat class has-custom-cursor.) */
 h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0} ul{padding:0; list-style:none} a{color:inherit; text-decoration:none}
 button{font-family:inherit; background:none; border:none; color:inherit}
 img{display:block; max-width:100%}
@@ -402,7 +406,7 @@ img{display:block; max-width:100%}
 /* Kursor sistem disembunyikan hanya saat kursor kustom aktif (pointer halus) */
 html.has-custom-cursor, html.has-custom-cursor a, html.has-custom-cursor button,
 html.has-custom-cursor input, html.has-custom-cursor select, html.has-custom-cursor textarea,
-html.has-custom-cursor label{cursor:none}
+html.has-custom-cursor label, html.has-custom-cursor .jur-head{cursor:none}
 
 /* LOADER */
 #loader{position:fixed; inset:0; background:var(--bg); z-index:10000; display:flex; align-items:center; justify-content:center; flex-direction:column}

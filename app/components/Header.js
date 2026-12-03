@@ -16,8 +16,9 @@ const MENU_LINKS = [
   { href: '/#jurusan', label: 'Jurusan', num: '03' },
   { href: '/#galeri-jurusan', label: 'Galeri', num: '04' },
   { href: '/ppdb', label: 'PPDB', num: '05' },
-  { href: '/admin', label: 'Administrator', num: '06', tag: 'Login' },
 ];
+// Menu "Administrator" sengaja TIDAK ada di sini (dihapus 2026-12-04 atas
+// permintaan user) — akses panel admin hanya lewat URL langsung /admin.
 
 export default function Header({ settings }) {
   const [open, setOpen] = useState(false);

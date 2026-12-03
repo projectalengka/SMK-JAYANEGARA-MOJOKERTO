@@ -20,8 +20,11 @@ export default function Cursor() {
   // dimatikan total (kursor sistem kembali). usePathname membuat efek
   // berjalan ulang saat navigasi client-side masuk/keluar /admin.
   const pathname = usePathname();
+  // Di /admin kursor diamond TIDAK dirender sama sekali — tidak ada
+  // elemen kursor kustom yang bisa tertinggal/muncul di panel admin.
+  const isAdmin = pathname && pathname.startsWith('/admin');
   useEffect(() => {
-    if (pathname && pathname.startsWith('/admin')) return undefined;
+    if (isAdmin) return undefined;
     const fine = window.matchMedia('(pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cur = document.getElementById('cursorDiamond');
@@ -140,7 +143,9 @@ export default function Cursor() {
       document.removeEventListener('mouseup', onUp);
       document.documentElement.removeEventListener('mouseleave', onLeave);
     };
-  }, [pathname]);
+  }, [isAdmin]);
+
+  if (isAdmin) return null;
 
   return (
     <div id="cursorDiamond" aria-hidden="true">
