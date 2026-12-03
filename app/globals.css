@@ -1510,4 +1510,9 @@ html.lv-open .page-dots{display:none}
   .lv-thumbs{flex:1; min-width:0; justify-content:flex-start}
   .lv-thumb img{width:72px; height:50px}
 }
+@media(max-width:480px){
+  .lv-thumb span{display:none}
+  .lv-thumb img{width:64px; height:46px}
+  .lv-thumbs{justify-content:center}
+}
 @media (prefers-reduced-motion: reduce){.life-viewer{animation:none}}
