@@ -60,6 +60,7 @@ export default function LifeViewer({ photos }) {
     if (lenis && typeof lenis.stop === 'function') lenis.stop();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('lv-open');
     if (closeRef.current) closeRef.current.focus({ preventScroll: true });
     const onKey = (e) => {
       if (e.key === 'Escape') close();
@@ -70,6 +71,7 @@ export default function LifeViewer({ photos }) {
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
+      document.documentElement.classList.remove('lv-open');
       if (lenis && typeof lenis.start === 'function') lenis.start();
     };
   }, [idx, go, close]);
@@ -159,7 +161,7 @@ export default function LifeViewer({ photos }) {
             <span className="lv-count">
               {pad(idx + 1)} / {pad(total)} — KEHIDUPAN
             </span>
-            <button type="button" className="lv-close" onClick={close} ref={closeRef} aria-label="Tutup penampil">
+            <button type="button" className="lv-close" onClick={close} ref={closeRef} aria-label="Tutup penampil" data-cursor-label="Tutup">
               Tutup <span aria-hidden="true">×</span>
             </button>
           </div>
@@ -182,6 +184,7 @@ export default function LifeViewer({ photos }) {
               className="lv-nav lv-prev"
               onClick={() => go(idx - 1)}
               aria-label="Foto sebelumnya"
+              data-cursor-label="Sebelumnya"
             >
               <span aria-hidden="true">←</span>
             </button>
@@ -194,6 +197,7 @@ export default function LifeViewer({ photos }) {
                   onClick={() => go(i)}
                   aria-label={`Lihat foto ${p.label} — ${p.title}`}
                   aria-current={i === idx}
+                  data-cursor-label="Lihat"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.image_url} alt="" />
@@ -206,6 +210,7 @@ export default function LifeViewer({ photos }) {
               className="lv-nav lv-next"
               onClick={() => go(idx + 1)}
               aria-label="Foto berikutnya"
+              data-cursor-label="Berikutnya"
             >
               <span aria-hidden="true">→</span>
             </button>
