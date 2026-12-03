@@ -1256,6 +1256,7 @@ html.snap-home footer { scroll-snap-align: start; }
 .snap-page.jurusan-page .jur-head{padding:32px 26px}
 .snap-page.jurusan-page .jur-head:hover,.snap-page.jurusan-page .jur.open .jur-head{padding-left:26px; padding-right:26px}
 .snap-page.jurusan-page .jur-detail-in{padding:6px 26px 36px}
+.snap-page.jurusan-page .chips li{color:var(--ink)}
 
 /* ---------- GALERI JURUSAN: kartu raksasa, TKR jadi gradient orange ---------- */
 .gj-page .gj-card{min-height:540px; display:flex; flex-direction:column}
@@ -1275,6 +1276,7 @@ html.snap-home footer { scroll-snap-align: start; }
 .stats-page .stat{background:transparent; border:none; border-top:1px solid rgba(255,255,255,.35); border-radius:0; box-shadow:none; padding:36px 18px 10px; align-items:flex-start; text-align:left; min-height:0}
 .stats-page .stat:hover{transform:none; box-shadow:none}
 .stats-page .stat b{font-size:clamp(60px,8vw,112px); color:#fff}
+.stats-page .stat b .count{color:#fff; -webkit-text-fill-color:#fff}
 .stats-page .stat b em{background:none; color:#FFE9D6; -webkit-text-fill-color:#FFE9D6; font-size:.55em}
 .stats-page .stat > span{color:rgba(255,255,255,.88)}
 
