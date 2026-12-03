@@ -1177,3 +1177,168 @@ html.snap-home footer { scroll-snap-align: start; }
   .snap-page.statement, .snap-page.quote { padding-top: 100px; padding-bottom: 48px; }
   .stats-head { margin-bottom: 28px; }
 }
+
+/* ==========================================================================
+   ROMBAK BESAR-BESARAN (branch desain-baru) — layout full baru, warna tetap
+   Konsep: EDITORIAL ORANGE. Ritme blok warna berani (foto full-bleed →
+   putih → orange penuh → putih → orange → putih → orange → putih →
+   gradient), tipografi display raksasa dengan kicker bernomor, foto
+   duotone/dominan, strip horizontal, kartu bento putih di atas orange.
+   Semua ID, hook Motion (.reveal/.rl/.count/.magnet/[data-plx]),
+   snap 10 halaman, dots, dan kursor diamond TETAP — hanya komposisi
+   visual yang dirombak. Logika/data/konten tidak berubah.
+   ========================================================================== */
+
+/* ---------- HERO: foto sekolah full-bleed + headline raksasa kiri bawah ---------- */
+.hero-page{color:#fff}
+.hero-page .hero-bg{height:100%; -webkit-mask-image:none; mask-image:none}
+.hero-page .hero-bg img{opacity:1; filter:none; transform:none; object-position:center 30%}
+.hero-page .hero-bg::after{background:
+  linear-gradient(180deg, rgba(24,11,4,.62) 0%, rgba(24,11,4,.18) 34%, rgba(24,11,4,.36) 62%, rgba(24,11,4,.84) 100%),
+  linear-gradient(115deg, rgba(252,42,13,.34) 0%, rgba(254,159,93,.10) 55%, rgba(252,42,13,.22) 100%)}
+.hero-page .blob{display:none}
+.hero-page .hero-in{text-align:left}
+.hero-page .hero-eyebrow{justify-content:flex-start}
+.hero-page .hero-eyebrow span.txt{color:rgba(255,255,255,.78)}
+.hero-page .hero-eyebrow span.txt b{color:#FEC59A}
+.hero-page .hero-ppdb-row{justify-content:flex-start}
+.hero-page .ppdb-badge{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.4); color:#fff; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 12px 26px rgba(20,9,3,.25)}
+.hero-page .slogan-stage{text-align:left; padding:26px 0 4px}
+.hero-page .g-row{justify-content:flex-start}
+.hero-page .g-row1{font-size:clamp(64px,13.5vw,184px)}
+.hero-page .g-row2{font-size:clamp(44px,10.2vw,138px); padding-left:0}
+.hero-page .word-solid{color:#fff}
+.hero-page .slogan-underline{margin:18px 0 0}
+.hero-page .slogan-note{justify-content:flex-start}
+.hero-page .slogan-note span{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.4); color:#fff}
+.hero-page .slogan-note span.hot{background:var(--grad); border-color:transparent}
+.hero-page .orbit-badge .ob-spin text{fill:#fff}
+.hero-page .slogan-meta{border-top-color:rgba(255,255,255,.28)}
+.hero-page .slogan-meta p{color:rgba(255,255,255,.88)}
+.hero-page .slogan-meta p b{color:#fff}
+.hero-page .btn-hero.ghost{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.55); color:#fff; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
+.hero-page .pathway{border-color:rgba(255,255,255,.35); box-shadow:0 18px 40px rgba(20,9,3,.28)}
+.hero-page .hero-meta{color:rgba(255,255,255,.66)}
+
+/* ---------- MARQUEE: strip gradient orange penuh ---------- */
+.marquee{background:var(--grad); border-top:none; border-bottom:none}
+.marquee-track span{color:#fff}
+.marquee-track span:nth-child(even){background:none; color:#FFE9D6; -webkit-text-fill-color:#FFE9D6}
+.marquee-track em{background:none; color:#fff; -webkit-text-fill-color:#fff}
+
+/* ---------- JUDUL SECTION: display type jauh lebih besar ---------- */
+.snap-page .sec-head h2{font-size:clamp(44px,7.5vw,88px)}
+
+/* ---------- STATEMENT: editorial kiri + angka raksasa ---------- */
+.snap-page.statement{text-align:left; max-width:1120px}
+.st-kicker{margin-bottom:8px}
+.st-num{display:block; font-family:var(--sans); font-weight:800; font-size:clamp(88px,16vw,168px); line-height:.82; letter-spacing:-.03em; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; margin:6px 0 18px}
+.statement h2{font-size:clamp(40px,7vw,86px); text-align:left}
+.statement p{text-align:left; margin:0; max-width:880px; font-size:clamp(20px,2.6vw,28px)}
+.statement small{text-align:left}
+
+/* ---------- SHOWCASE: foto utama lebar + strip horizontal ---------- */
+.campus-page .campus-grid{grid-template-columns:1fr}
+.campus-page .camp-main{height:min(58svh,600px)}
+.campus-page .camp-side{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; scrollbar-width:none}
+.campus-page .camp-side::-webkit-scrollbar{display:none}
+.campus-page .camp-side .camp-small{flex:0 0 min(72vw,340px); height:230px; scroll-snap-align:start}
+.campus-page .campus-foot{margin-top:20px}
+
+/* ---------- JURUSAN: blok gradient orange penuh + kartu bento putih ---------- */
+.snap-page.jurusan-page{background:linear-gradient(140deg,#FC2A0D 0%,#FD6C41 46%,#FE9F5D 100%); color:#fff; border-top:none}
+.snap-page.jurusan-page .sec-head h2{color:#fff}
+.snap-page.jurusan-page .sec-head h2 .grad{background:none; color:#211109; -webkit-text-fill-color:#211109}
+.snap-page.jurusan-page .sec-head p{color:rgba(255,255,255,.9)}
+.snap-page.jurusan-page .kicker{color:#fff}
+.snap-page.jurusan-page .jurusan{border-top:none; margin:0}
+.snap-page.jurusan-page .jur{background:#fff; border:none; border-radius:24px; margin-bottom:16px; box-shadow:0 22px 48px rgba(120,20,0,.22); overflow:hidden}
+.snap-page.jurusan-page .jur-head{padding:32px 26px}
+.snap-page.jurusan-page .jur-head:hover,.snap-page.jurusan-page .jur.open .jur-head{padding-left:26px; padding-right:26px}
+.snap-page.jurusan-page .jur-detail-in{padding:6px 26px 36px}
+
+/* ---------- GALERI JURUSAN: kartu raksasa, TKR jadi gradient orange ---------- */
+.gj-page .gj-card{min-height:540px; display:flex; flex-direction:column}
+.gj-page .gj-fan{height:230px}
+.gj-page .gj-fan img{height:208px}
+.gj-page .gj-card h3{font-size:clamp(32px,4vw,48px)}
+.gj-page .gj-open{margin-top:auto; padding-top:24px}
+.gj-page .gj-card.dark{background:radial-gradient(circle at 85% 12%, rgba(255,255,255,.30), transparent 46%), linear-gradient(150deg,#FD6C41,#FC2A0D 72%)}
+.gj-page .gj-card.dark .gj-tag{color:#FFE9D6}
+.gj-page .gj-card.dark p{color:rgba(255,255,255,.92)}
+
+/* ---------- STATISTIK: blok orange gelap + angka raksasa putih ---------- */
+.snap-page.stats-page{background:linear-gradient(155deg,#FC2A0D 0%,#FD6C41 55%,#FE9F5D 118%); color:#fff; border-top:none}
+.stats-page .stats-head h2{color:#fff}
+.stats-page .stats-head h2 .grad{background:none; color:#FFE9D6; -webkit-text-fill-color:#FFE9D6}
+.stats-page .kicker{color:#fff}
+.stats-page .stat{background:transparent; border:none; border-top:1px solid rgba(255,255,255,.35); border-radius:0; box-shadow:none; padding:36px 18px 10px; align-items:flex-start; text-align:left; min-height:0}
+.stats-page .stat:hover{transform:none; box-shadow:none}
+.stats-page .stat b{font-size:clamp(60px,8vw,112px); color:#fff}
+.stats-page .stat b em{background:none; color:#FFE9D6; -webkit-text-fill-color:#FFE9D6; font-size:.55em}
+.stats-page .stat > span{color:rgba(255,255,255,.88)}
+
+/* ---------- KEHIDUPAN: strip foto horizontal + duotone orange ---------- */
+.life-page .gallery{display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x proximity; margin:0 calc(var(--gutter) * -1); padding:6px var(--gutter) 26px; scrollbar-width:none}
+.life-page .gallery::-webkit-scrollbar{display:none}
+.life-page .gcard{flex:0 0 min(76vw,480px); height:min(64svh,540px); scroll-snap-align:start}
+.life-page .gcard::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(252,42,13,.20) 0%, transparent 38%, rgba(20,9,3,.52) 100%); pointer-events:none}
+.life-page .gcard img{filter:saturate(1.02)}
+
+/* ---------- PPDB: blok gradient orange + kartu langkah putih ---------- */
+.snap-page.ppdb-page{background:var(--grad); color:#fff; border-top:none}
+.ppdb-page .sec-head h2{color:#fff}
+.ppdb-page .sec-head h2 .grad{background:none; color:#211109; -webkit-text-fill-color:#211109}
+.ppdb-page .sec-head p{color:rgba(255,255,255,.92)}
+.ppdb-page .kicker{color:#fff}
+.ppdb-page .timeline:before{display:none}
+.ppdb-page .tl-grid{grid-template-columns:repeat(2,1fr); gap:18px}
+.ppdb-page .tl{background:#fff; border-radius:22px; padding:26px; box-shadow:0 18px 40px rgba(120,20,0,.18)}
+.ppdb-page .tl .dot{background:var(--grad); color:#fff; border-color:transparent}
+.ppdb-page .tl h4{color:var(--ink)}
+.ppdb-page .tl p{color:var(--muted)}
+.ppdb-page .ppdb-actions .btn-ppdb{background:#fff; color:var(--red)}
+.ppdb-page .ppdb-actions .btn-ppdb:hover{box-shadow:0 14px 28px rgba(20,9,3,.25)}
+
+/* ---------- TESTIMONI: tanda kutip raksasa ---------- */
+.quote .q-mark{display:block; font-family:var(--sans); font-weight:800; font-size:clamp(110px,18vw,200px); line-height:.55; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:10px}
+.quote blockquote{font-size:clamp(30px,4.6vw,56px)}
+.quote cite{background:#FFF1E2; color:var(--ink); border-radius:999px; padding:12px 22px; display:inline-block; margin-top:36px}
+.quote .kicker{margin-bottom:6px}
+
+/* ---------- CTA: banner gradient full-bleed ---------- */
+.snap-page:not(.hero-page):not(.statement):not(.quote).cta-page{padding:0; border-top:none}
+.cta-page .cta{margin:0; border-radius:0; min-height:100svh; width:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:26px; padding:120px var(--gutter) 84px}
+.cta-page .cta-kicker{font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.92)}
+.cta-page .cta h2{font-size:clamp(52px,9vw,108px); margin:0}
+.cta-page .cta p{margin:0; max-width:620px; font-size:16px}
+.cta-page .cta > div:first-of-type{display:flex; flex-direction:column; align-items:center}
+
+/* ---------- ROMBAK: mobile — semua blok tetap rapi ---------- */
+@media(max-width:760px){
+  .hero-page .slogan-meta{text-align:left}
+  .campus-page .camp-main{height:min(56svh,420px)}
+  .campus-page .camp-side .camp-small{flex-basis:78vw; height:200px}
+  .gj-page .gj-card{min-height:0}
+  .gj-page .gj-fan{height:190px}
+  .gj-page .gj-fan img{height:168px}
+}
+@media(max-width:640px){
+  .hero-page .g-row1{font-size:clamp(50px,14vw,68px)}
+  .hero-page .g-row2{font-size:clamp(34px,10vw,48px)}
+  .hero-page .slogan-stage{padding-top:64px}
+  .hero-page .orbit-badge{width:72px; height:72px; right:4px; top:6px}
+  .hero-page .orbit-badge .ob-core{inset:20px; font-size:13px}
+  .ppdb-page .tl-grid{grid-template-columns:1fr}
+  .life-page .gcard{flex-basis:82vw; height:60svh}
+  .jurusan-page .jur-head{padding:26px 18px}
+  .jurusan-page .jur-head:hover,.jurusan-page .jur.open .jur-head{padding-left:18px; padding-right:18px}
+  .jurusan-page .jur-detail-in{padding:4px 18px 28px}
+  .st-num{font-size:clamp(84px,24vw,120px)}
+  .stats-page .stat{padding:28px 14px 8px}
+  .cta-page .cta{padding:110px 20px 64px; gap:22px}
+}
+@media(max-width:380px){
+  .hero-page .g-row1{font-size:clamp(44px,13.5vw,56px)}
+  .hero-page .g-row2{font-size:clamp(30px,9.4vw,40px)}
+}

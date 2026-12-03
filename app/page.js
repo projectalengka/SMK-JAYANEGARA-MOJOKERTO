@@ -162,6 +162,10 @@ export default async function Home() {
 
       {/* HALAMAN 2 — TENTANG / STATEMENT */}
       <section className="statement snap-page snap-center" id="tentang">
+        <span className="kicker st-kicker">( 01 — Tentang )</span>
+        <span className="st-num" aria-hidden="true">
+          01
+        </span>
         <h2>
           <span className="rl">
             <span dangerouslySetInnerHTML={{ __html: data.statement.title_line1 }} />
@@ -176,6 +180,25 @@ export default async function Home() {
 
       {/* HALAMAN 3 — CAMPUS SHOWCASE */}
       <section className="snap-page campus-page" id="kampus">
+        <div className="sec-head reveal">
+          <div>
+            <span className="kicker">( 02 — Kampus )</span>
+            <h2>
+              <span className="rl">
+                <span>Jelajahi</span>
+              </span>
+              <span className="rl">
+                <span>
+                  Sekolah <span className="grad">Kita</span>
+                </span>
+              </span>
+            </h2>
+          </div>
+          <p>
+            Gedung utama, ruang kelas, dan lapangan — tiga sisi SMK Jayanegara. Klik foto kecil
+            untuk menukarnya jadi foto utama.
+          </p>
+        </div>
         <Showcase photos={data.photos.showcase} />
       </section>
 
@@ -183,7 +206,7 @@ export default async function Home() {
       <div className="snap-page jurusan-page" id="jurusan">
         <div className="sec-head reveal">
           <div>
-            <span className="kicker">( 01 — Jurusan )</span>
+            <span className="kicker">( 03 — Jurusan )</span>
             <h2>
               <span className="rl">
                 <span>Dua Jurusan,</span>
@@ -212,7 +235,7 @@ export default async function Home() {
       <div className="snap-page gj-page" id="galeri-jurusan">
         <div className="sec-head reveal">
           <div>
-            <span className="kicker">( Galeri Jurusan )</span>
+            <span className="kicker">( 04 — Galeri Jurusan )</span>
             <h2>
               <span className="rl">
                 <span>Intip</span>
@@ -282,7 +305,7 @@ export default async function Home() {
       {/* HALAMAN 6 — STATISTIK */}
       <section className="snap-page stats-page snap-center" id="stats">
         <div className="stats-head reveal">
-          <span className="kicker">( Statistik )</span>
+          <span className="kicker">( 05 — Statistik )</span>
           <h2>
             Jayanegara dalam <span className="grad">Angka</span>
           </h2>
@@ -306,7 +329,7 @@ export default async function Home() {
       <div className="snap-page life-page" id="galeri">
         <div className="sec-head reveal">
           <div>
-            <span className="kicker">( 02 — Kehidupan Sekolah )</span>
+            <span className="kicker">( 06 — Kehidupan )</span>
             <h2>
               <span className="rl">
                 <span>Hari-Hari</span>
@@ -319,8 +342,8 @@ export default async function Home() {
             </h2>
           </div>
           <p>
-            Suasana kelas, ruang praktik, dan lapangan di SMK Jayanegara. Geser terus ke bawah —
-            setiap foto bergerak mengikuti scroll-mu.
+            Suasana kelas, ruang praktik, dan lapangan di SMK Jayanegara. Geser strip foto ke
+            samping — setiap foto bergerak mengikuti scroll-mu.
           </p>
         </div>
         <section className="gallery">
@@ -341,7 +364,7 @@ export default async function Home() {
       <div className="snap-page ppdb-page" id="ppdb">
         <div className="sec-head reveal">
           <div>
-            <span className="kicker">( 03 — PPDB 2026/2027 )</span>
+            <span className="kicker">( 07 — PPDB 2026/2027 )</span>
             <h2>
               <span className="rl">
                 <span>Empat Langkah</span>
@@ -384,6 +407,10 @@ export default async function Home() {
 
       {/* HALAMAN 9 — TESTIMONI */}
       <section className="quote snap-page snap-center" id="testimoni">
+        <span className="kicker">( 08 — Testimoni )</span>
+        <span className="q-mark" aria-hidden="true">
+          &ldquo;
+        </span>
         <blockquote dangerouslySetInnerHTML={{ __html: data.quote.text_html }} />
         <cite>{data.quote.cite}</cite>
       </section>
@@ -391,6 +418,7 @@ export default async function Home() {
       {/* HALAMAN 10 — CTA / DAFTAR */}
       <section className="snap-page cta-page snap-center" id="daftar">
         <div className="cta reveal">
+          <span className="cta-kicker">( 09 — Daftar )</span>
           <div>
             <h2>
               Mulai
