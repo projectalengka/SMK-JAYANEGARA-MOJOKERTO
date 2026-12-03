@@ -1275,6 +1275,7 @@ html.snap-home footer { scroll-snap-align: start; }
 .campus-page .camp-side{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; scrollbar-width:none}
 .campus-page .camp-side::-webkit-scrollbar{display:none}
 .campus-page .camp-side .camp-small{flex:0 0 min(72vw,340px); height:230px; scroll-snap-align:start}
+@media(min-width:1025px){.campus-page .camp-side{overflow-x:visible}.campus-page .camp-side .camp-small{flex:1 1 0; min-width:0}}
 .campus-page .campus-foot{margin-top:20px}
 
 /* ---------- JURUSAN: blok gradient orange penuh + kartu bento putih ---------- */
@@ -1303,7 +1304,7 @@ html.snap-home footer { scroll-snap-align: start; }
 /* ---------- STATISTIK: blok orange gelap + angka raksasa putih ---------- */
 .snap-page.stats-page{background:linear-gradient(155deg,#FC2A0D 0%,#FD6C41 55%,#FE9F5D 118%); color:#fff; border-top:none}
 .stats-page .stats-head h2{color:#fff}
-.stats-page .stats-head h2 .grad{background:none; color:#FFE9D6; -webkit-text-fill-color:#FFE9D6}
+.stats-page .stats-head h2 .grad{background:none; color:#fff; -webkit-text-fill-color:#fff}
 .stats-page .kicker{color:#fff}
 .stats-page .stat{background:transparent; border:none; border-top:1px solid rgba(255,255,255,.35); border-radius:0; box-shadow:none; padding:36px 18px 10px; align-items:flex-start; text-align:left; min-height:0}
 .stats-page .stat:hover{transform:none; box-shadow:none}
