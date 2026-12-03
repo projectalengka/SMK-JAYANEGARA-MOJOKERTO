@@ -76,6 +76,9 @@ export default function Motion() {
     // menghaluskan scroll (native), jadi snap CSS bekerja penuh di HP.
     const lenis = new Lenis({ lerp: 0.075, duration: 1.6, smoothWheel: true });
     lenisRef.current = lenis;
+    // Diekspos agar penampil (mis. LifeViewer) bisa stop/start scroll
+    // saat overlay dibuka/ditutup.
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -395,6 +398,7 @@ export default function Motion() {
       gsap.ticker.remove(raf);
       lenis.destroy();
       lenisRef.current = null;
+      if (window.__lenis === lenis) window.__lenis = null;
       document.documentElement.style.scrollBehavior = prevScrollBehavior;
       document.documentElement.classList.remove('snap-home');
     };

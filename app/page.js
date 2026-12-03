@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getSiteData, WA_CHAT_MESSAGE, waLink } from '../lib/data';
 import Showcase from './components/Showcase';
 import Majors from './components/Majors';
+import LifeViewer from './components/LifeViewer';
 
 export const revalidate = 60; // segarkan data Supabase paling cepat tiap 60 detik
 
@@ -347,22 +348,11 @@ export default async function Home() {
             </h2>
           </div>
           <p>
-            Suasana kelas, ruang praktik, dan lapangan di SMK Jayanegara. Geser strip foto ke
-            samping — setiap foto bergerak mengikuti scroll-mu.
+            Suasana kelas, ruang praktik, dan lapangan di SMK Jayanegara. Ketuk foto
+            untuk melihatnya lebih dekat — geser strip ke samping untuk menjelajah.
           </p>
         </div>
-        <section className="gallery">
-          {data.photos.kegiatan.map((p) => (
-            <div className="gcard reveal" key={p.image_url}>
-              <Image src={p.image_url} alt={p.image_alt || p.title} width={600} height={440} data-plx />
-              <label>{p.label}</label>
-              <p>
-                <b>{p.title}</b>
-                {p.caption}
-              </p>
-            </div>
-          ))}
-        </section>
+        <LifeViewer photos={data.photos.kegiatan} />
       </div>
 
       {/* HALAMAN 8 — PPDB */}
