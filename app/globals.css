@@ -464,17 +464,17 @@ header.header-solid{background:#FFF8F1; -webkit-backdrop-filter:none; backdrop-f
 .giant{font-family:var(--sans); font-weight:800; text-transform:uppercase; letter-spacing:-.03em; line-height:.98; position:relative; z-index:2}
 .g-row{display:flex; align-items:center; justify-content:center; gap:.14em; flex-wrap:nowrap; white-space:nowrap}
 .g-row2{margin-top:.02em; padding-left:.35em}
-.word{display:inline-flex; overflow:visible; position:relative}
-/* Garis bawah slogan — BUKAN coretan SVG bebas lagi: batang gradient yang
-   menempel tepat di bawah kata (left:0 right:0 di dalam .word) sehingga
-   panjangnya SELALU sama persis dengan kata, di layar apa pun — simetris
-   dan tidak pernah meluber. Ujung bulat + titik oranye + kilau gradient
-   yang bergeser pelan; digambar masuk (clip-path) saat hero dimuat. */
-.word-rule{position:absolute; left:0; right:0; bottom:0; height:.06em; min-height:5px; border-radius:999px; background:linear-gradient(90deg,#FEC59A,#FE9F5D,#FD6C41,#FC2A0D,#FD6C41,#FEC59A); background-size:220% 100%; box-shadow:0 4px 22px rgba(252,42,13,.5); animation:ruleShimmer 5s linear infinite}
-.word-rule::before,.word-rule::after{content:""; position:absolute; top:50%; width:.1em; height:.1em; min-width:9px; min-height:9px; border-radius:50%; background:#FC2A0D; box-shadow:0 0 0 3px rgba(252,42,13,.25), 0 0 14px rgba(252,42,13,.8); transform:translateY(-50%)}
-.word-rule::before{left:-.05em}
-.word-rule::after{right:-.05em}
-@keyframes ruleShimmer{to{background-position:220% 0}}
+.word{display:inline-flex; overflow:visible}
+/* Ticker kata kunci di bawah slogan — menggantikan batang gradient:
+   teks kecil berjalan tanpa henti (loop mulus, dua salinan identik),
+   ujung kiri-kanan memudar supaya masuk-keluarnya halus. Jauh lebih
+   hidup daripada garis statis, dan selalu simetris karena memenuhi
+   lebar stage, bukan menempel pada satu kata. */
+.slogan-ticker{overflow:hidden; margin-top:20px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.st-tick{display:flex; width:max-content; animation:tickMove 26s linear infinite}
+.st-tick span{white-space:nowrap; font-size:13px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.88)}
+.st-tick span i{font-style:normal; color:#FFDCA8; margin:0 .55em}
+@keyframes tickMove{to{transform:translateX(-50%)}}
 .ch{display:inline-block; will-change:transform; transform-origin:50% 100%}
 .word-solid{color:var(--ink)}
 .word-grad .ch{background:linear-gradient(100deg,#FE9F5D,#FD6C41,#FC2A0D,#FD6C41,#FE9F5D); background-size:260% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradSlide 6s linear infinite}
@@ -882,7 +882,7 @@ footer a{text-decoration:underline; text-underline-offset:3px}
 .reveal{opacity:0; transform:translateY(32px); will-change:transform,opacity}
 .no-anim .reveal{opacity:1; transform:none}
 .no-anim .statement p .w{opacity:1}
-@media(prefers-reduced-motion:reduce){.marquee-track,.orbit-badge .ob-spin,.ppdb-badge i,.blob,.word-grad .ch,.word-rule,.cta,.divider .dcirc i{animation:none} .reveal{opacity:1; transform:none} .statement p .w{opacity:1}}
+@media(prefers-reduced-motion:reduce){.marquee-track,.orbit-badge .ob-spin,.ppdb-badge i,.blob,.word-grad .ch,.st-tick,.cta,.divider .dcirc i{animation:none} .reveal{opacity:1; transform:none} .statement p .w{opacity:1}}
 
 /* FIX BERCAK DI UJUNG ELEMEN GRADIENT (audit menyeluruh) — versi sebelumnya mengunci
    tile pas 100% 100%; saat elemen bergeser sub-piksel (magnet hover / skala layar),

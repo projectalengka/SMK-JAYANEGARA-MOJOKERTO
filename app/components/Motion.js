@@ -208,15 +208,6 @@ export default function Motion() {
             { opacity: 1, y: 0, duration: 1.05, stagger: 0.14, delay: 0.85 },
             '-=0.7',
           );
-        // Garis bawah slogan menggambar sendiri (terbuka dari tengah ke tepi)
-        const wr = document.querySelector('.word-rule');
-        if (wr) {
-          gsap.fromTo(
-            wr,
-            { clipPath: 'inset(0% 50% 0% 50%)' },
-            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', delay: 1.05 },
-          );
-        }
         // Campus showcase: foto utama terbuka dari bawah, pelengkap meluncur
         gsap.fromTo('.campus-head', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.55 });
         gsap.fromTo(

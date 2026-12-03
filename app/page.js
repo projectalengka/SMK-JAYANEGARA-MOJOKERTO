@@ -123,10 +123,15 @@ export default async function Home() {
               <span className="g-row g-row2" id="gRow2">
                 <span className="word word-grad" aria-hidden="true">
                   <Chars word={slogan2} />
-                  <span className="word-rule" aria-hidden="true" />
                 </span>
               </span>
             </h1>
+            <div className="slogan-ticker" aria-hidden="true">
+              <div className="st-tick">
+                <span>Handal <i>✦</i> Berkarakter <i>✦</i> Terampil Berkarya <i>✦</i> Disiplin <i>✦</i> Kreatif <i>✦</i> SMK Jayanegara <i>✦</i>&nbsp;</span>
+                <span>Handal <i>✦</i> Berkarakter <i>✦</i> Terampil Berkarya <i>✦</i> Disiplin <i>✦</i> Kreatif <i>✦</i> SMK Jayanegara <i>✦</i>&nbsp;</span>
+              </div>
+            </div>
             <div className="slogan-note" aria-hidden="true">
               <span className="hot">✦ Slogan Sekolah</span>
               <span>{s.hero_note1}</span>
