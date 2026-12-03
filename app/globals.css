@@ -1,9 +1,38 @@
+/* ==========================================================================
+   FONT POPPINS — SELF-HOSTED dari file TTF kiriman user (public/fonts/).
+   18 file: Thin 100, ExtraLight 200, Light 300, Regular 400, Medium 500,
+   SemiBold 600, Bold 700, ExtraBold 800, Black 900 + masing-masing Italic.
+   font-display: swap supaya teks langsung tampil saat font dimuat.
+   CATATAN: file TTF harus ada di public/fonts/ (di-upload via GitHub web);
+   sebelum itu, browser memakai fallback stack di bawah (sistem sans).
+   ========================================================================== */
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:100; font-display:swap; src:url(/fonts/Poppins-Thin.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:100; font-display:swap; src:url(/fonts/Poppins-ThinItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:200; font-display:swap; src:url(/fonts/Poppins-ExtraLight.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:200; font-display:swap; src:url(/fonts/Poppins-ExtraLightItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:300; font-display:swap; src:url(/fonts/Poppins-Light.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:300; font-display:swap; src:url(/fonts/Poppins-LightItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:400; font-display:swap; src:url(/fonts/Poppins-Regular.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:400; font-display:swap; src:url(/fonts/Poppins-Italic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:500; font-display:swap; src:url(/fonts/Poppins-Medium.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:500; font-display:swap; src:url(/fonts/Poppins-MediumItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:600; font-display:swap; src:url(/fonts/Poppins-SemiBold.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:600; font-display:swap; src:url(/fonts/Poppins-SemiBoldItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:700; font-display:swap; src:url(/fonts/Poppins-Bold.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:700; font-display:swap; src:url(/fonts/Poppins-BoldItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:800; font-display:swap; src:url(/fonts/Poppins-ExtraBold.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:800; font-display:swap; src:url(/fonts/Poppins-ExtraBoldItalic.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:normal; font-weight:900; font-display:swap; src:url(/fonts/Poppins-Black.ttf) format('truetype')}
+@font-face{font-family:'Poppins'; font-style:italic; font-weight:900; font-display:swap; src:url(/fonts/Poppins-BlackItalic.ttf) format('truetype')}
+
 :root {
   --peach: #fec59a;
   --peach2: #fe9f5d;
   --orange: #fd6c41;
   --red: #fc2a0d;
-  --grad: linear-gradient(115deg, #fec59a 0%, #fe9f5d 32%, #fd6c41 64%, #fc2a0d 100%);
+  --grad: linear-gradient(115deg, #fe9f5d 0%, #fd6c41 55%, #fc2a0d 100%);
+  --grad-text: linear-gradient(100deg, #fd6c41 0%, #fc2a0d 100%);
+  --font-poppins: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --ink: #171310;
   --muted: #6f6259;
   --bg: #fff9f1;
@@ -52,7 +81,7 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
 .brand-text { line-height: 1.15; min-width: 0; }
 .brand-eyebrow { display: block; font-size: 10px; letter-spacing: 0.22em; font-weight: 600; color: var(--muted); }
 .brand-name { display: block; font-size: clamp(17px, 2.4vw, 22px); font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
-.brand-name em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-name em { font-style: normal; background:var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .brand-slogan { display: block; font-size: 10px; letter-spacing: 0.18em; font-weight: 600; color: var(--orange); }
 .header-spacer { flex: 1; }
 .btn {
@@ -117,7 +146,7 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
 .sec-head h2 { font-size: clamp(30px, 5vw, 52px); margin: 8px 0 0; }
 .sec-head p { max-width: 420px; color: var(--muted); margin: 0; }
-.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-text { background:var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- showcase ---------- */
 .showcase-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
@@ -145,7 +174,7 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; padding-top: 0; }
 .stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; text-align: center; }
 .stat b { display: block; font-size: clamp(30px, 4vw, 44px); }
-.stat b em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat b em { font-style: normal; background:var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat span { color: var(--muted); font-size: 14px; line-height: 1.5; display: block; margin-top: 6px; }
 
 /* ---------- jurusan ---------- */
@@ -281,7 +310,7 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
   white-space: nowrap; padding: 0 18px; line-height: 1.2;
 }
 .marquee-half span:nth-child(even) {
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background:var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .marquee-half span i { font-style: normal; color: var(--orange); -webkit-text-fill-color: var(--orange); }
 
@@ -335,7 +364,9 @@ section { padding: clamp(52px, 6vw, 80px) var(--gutter); }
 :root{
   --bg:#FFF9F1; --white:#FFFFFF; --ink:#211109; --muted:#7A624E; --line:rgba(33,17,9,.14);
   --peach:#FEC59A; --tang:#FE9F5D; --coral:#FD6C41; --red:#FC2A0D;
-  --grad:linear-gradient(115deg,#FEC59A 0%,#FE9F5D 32%,#FD6C41 64%,#FC2A0D 100%);
+  --grad:linear-gradient(115deg,#FE9F5D 0%,#FD6C41 55%,#FC2A0D 100%);
+  --grad-text:linear-gradient(100deg,#FD6C41 0%,#FC2A0D 100%);
+  --font-poppins:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif;
   --radius:999px;
   --gutter:clamp(20px,4.5vw,64px);
   --space:clamp(52px,6vw,80px);
@@ -378,7 +409,7 @@ html.has-custom-cursor label{cursor:none}
 #loader .ball{width:18px; height:18px; background:var(--grad); border-radius:50%}
 #loader .word{font-family:var(--sans); font-weight:700; font-size:clamp(36px,8.5vw,96px); letter-spacing:-.02em; line-height:1; text-transform:uppercase; overflow:hidden; margin-top:18px}
 #loader .word span{display:inline-block}
-#loader .word .o{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+#loader .word .o{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 
 /* HEADER — floating glass bar, satu lockup brand yang rapi */
 header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-index:900; display:flex; justify-content:space-between; align-items:center; gap:20px; background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4); border:1px solid rgba(33,17,9,.09); border-radius:20px; padding:10px 12px 10px 10px; box-shadow:0 14px 36px rgba(33,17,9,.08),0 1px 0 rgba(255,255,255,.9) inset}
@@ -393,7 +424,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .brand-eyebrow{font-size:9px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:var(--red); line-height:1; margin-bottom:5px; display:flex; align-items:center; gap:7px; white-space:nowrap}
 .brand-eyebrow::after{content:""; width:22px; height:1.5px; background:var(--grad); border-radius:2px; display:inline-block}
 .brand-name{font-family:var(--sans); font-size:18px; font-weight:800; letter-spacing:.015em; text-transform:uppercase; line-height:1; color:var(--ink); white-space:nowrap}
-.brand-name em{font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.brand-name em{font-style:normal; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .brand-tag{font-size:9.5px; font-weight:600; letter-spacing:.19em; text-transform:uppercase; color:var(--muted); line-height:1; margin-top:6px; white-space:nowrap}
 .brand-divider{width:1px; align-self:stretch; background:var(--line); margin:4px 2px}
 .pill{border:1px solid rgba(33,17,9,.16); border-radius:var(--radius); padding:10px 18px; font-family:var(--sans); font-weight:600; font-size:13.5px; letter-spacing:.01em; line-height:1; background:var(--white); color:var(--ink); min-height:44px; display:inline-flex; align-items:center; gap:9px; white-space:nowrap; transition:transform .5s var(--ease-smooth),box-shadow .5s var(--ease-smooth),background .4s}
@@ -412,7 +443,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 /* HERO — SLOGAN STAGE: slogan jadi panggung utama, isi lama diganti jalur + aksi */
 .ppdb-badge{display:inline-flex; align-items:center; gap:9px; background:#211109; border:1px solid #211109; color:#FFF3E6; font-size:11px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; padding:10px 16px; border-radius:999px; line-height:1.3; white-space:nowrap; box-shadow:0 12px 26px rgba(33,17,9,.18); transition:transform .5s var(--ease-smooth)}
 .ppdb-badge i{width:8px; height:8px; border-radius:50%; background:#25D366; display:inline-block; flex-shrink:0; animation:pulse 1.6s ease-in-out infinite}
-.ppdb-badge em{font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.ppdb-badge em{font-style:normal; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .hero-eyebrow{display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:20px}
 .hero-eyebrow .eline{height:1px; width:min(120px,18vw); background:linear-gradient(90deg,transparent,var(--coral)); display:block}
 .hero-eyebrow .eline:last-child{background:linear-gradient(90deg,var(--coral),transparent)}
@@ -446,7 +477,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .slogan-meta{display:grid; grid-template-columns:1.15fr .85fr; gap:28px 48px; align-items:center; max-width:1020px; margin:38px auto 0; text-align:left; padding-top:32px; border-top:1px solid var(--line)}
 .slogan-meta p{font-size:15.5px; line-height:1.9; color:#4A382A}
 .slogan-meta p b{color:var(--ink)}
-.slogan-meta p b.grad-t{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.slogan-meta p b.grad-t{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .slogan-actions{display:flex; flex-direction:column; gap:12px; align-items:stretch}
 .btn-hero{display:inline-flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 20px; border-radius:999px; font-weight:700; font-size:14px; line-height:1.3; transition:transform .5s var(--ease-smooth),box-shadow .5s var(--ease-smooth)}
 .btn-hero.primary{background:var(--grad); color:#fff; box-shadow:0 14px 30px rgba(252,42,13,.28)}
@@ -459,7 +490,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .pathway img{width:74px; height:64px; object-fit:cover; border-radius:14px; flex-shrink:0}
 .pathway .pw-txt{min-width:0; flex:1}
 .pathway .pw-txt b{display:block; font-family:var(--sans); font-weight:800; font-size:19px; line-height:1.1; letter-spacing:-.01em}
-.pathway .pw-txt b em{font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.pathway .pw-txt b em{font-style:normal; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .pathway .pw-txt span{display:block; font-size:12.5px; line-height:1.6; color:var(--muted); margin-top:4px}
 .pathway .pw-arr{width:42px; height:42px; border-radius:50%; background:#FFF1E2; color:var(--red); display:grid; place-items:center; font-size:18px; flex-shrink:0}
 @media(max-width:760px){.slogan-meta{grid-template-columns:1fr; text-align:center} .slogan-actions{align-items:stretch} .pathways{grid-template-columns:1fr} .slogan-stage{padding-top:74px} .orbit-badge{width:68px; height:68px; right:6px; top:0} .orbit-badge .ob-core{inset:19px; font-size:13px} .orbit-badge .ob-spin text{font-size:10px} .g-row2{padding-left:0}}
@@ -475,7 +506,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .campus-head{position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:16px 24px; flex-wrap:wrap; margin-bottom:18px}
 .campus-kicker{display:inline-flex; align-items:center; gap:10px; font-size:11.5px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; line-height:1.5}
 .campus-kicker i{width:9px; height:9px; border-radius:50%; background:var(--grad); display:inline-block; animation:pulse 1.6s ease-in-out infinite; flex-shrink:0}
-.campus-kicker em{font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.campus-kicker em{font-style:normal; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .campus-count{display:inline-flex; align-items:baseline; gap:7px; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); background:#fff; border:1px solid var(--line); padding:9px 16px; border-radius:999px; line-height:1.4}
 .campus-count b{font-size:17px; font-weight:800; color:var(--red); letter-spacing:0}
 .campus-count span{color:var(--ink)}
@@ -502,7 +533,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .camp-main .camp-info .ci-card{padding:20px 22px; border-radius:20px; display:flex; justify-content:space-between; align-items:flex-end; gap:18px}
 .ci-card h3{font-family:var(--sans); font-weight:800; font-size:17px; line-height:1.2; letter-spacing:-.01em}
 .camp-main .ci-card h3{font-size:clamp(24px,3vw,34px); line-height:1.08}
-.ci-card h3 em{font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.ci-card h3 em{font-style:normal; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .ci-card p{font-size:12.5px; line-height:1.65; color:var(--muted); margin-top:5px}
 .camp-main .ci-card p{font-size:13.5px; max-width:420px}
 .ci-tags{display:flex; gap:7px; flex-wrap:wrap; flex-shrink:0}
@@ -546,17 +577,17 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 /* MARQUEE */
 .marquee{border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; white-space:nowrap; padding:20px 0; background:var(--white)}
 .marquee-track{display:inline-flex; font-family:var(--sans); font-weight:600; text-transform:uppercase; font-size:17px; letter-spacing:.02em; will-change:transform; line-height:1.4}
-.marquee-track span{padding:0 24px}.marquee-track em{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; font-style:normal}
+.marquee-track span{padding:0 24px}.marquee-track em{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent; font-style:normal}
 
 /* CENTER MONO STATEMENT — word scrub */
 .statement{padding:var(--space) var(--gutter) var(--space-sm); text-align:center; max-width:1020px; margin:0 auto}
 .statement h2{font-family:var(--sans); font-weight:700; font-size:clamp(30px,5vw,56px); line-height:1.18; letter-spacing:-.015em; text-transform:uppercase; margin-bottom:28px}
 .statement h2 .rl{display:block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.04em}
 .statement h2 .rl>span{display:inline-block; will-change:transform}
-.statement h2 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.statement h2 .grad{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .statement p{font-family:var(--sans); font-weight:500; font-size:clamp(19px,2.7vw,29px); line-height:1.75; letter-spacing:0; max-width:860px; margin:0 auto}
 .statement p .w{opacity:.14; transition:opacity .3s}
-.statement p .wgrad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:600}
+.statement p .wgrad{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:600}
 .statement small{display:block; margin-top:28px; font-family:var(--sans); font-weight:500; font-size:11.5px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; line-height:1.7}
 
 
@@ -566,7 +597,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .sec-head h2{font-family:var(--sans); font-weight:700; font-size:clamp(36px,6.5vw,76px); line-height:1.08; letter-spacing:-.015em; text-transform:uppercase}
 .sec-head h2 .rl{display:block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.04em}
 .sec-head h2 .rl>span{display:inline-block; will-change:transform}
-.sec-head h2 .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.sec-head h2 .grad{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .sec-head p{font-family:var(--sans); font-weight:400; font-size:15px; line-height:1.85; letter-spacing:0; max-width:420px; color:#5A4634}
 .kicker{font-family:var(--sans); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); display:block; margin-bottom:20px; font-weight:600; line-height:1.6}
 
@@ -606,7 +637,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .stat{border:1px solid var(--line); border-radius:22px; padding:32px 28px; background:var(--white); transition:transform .6s var(--ease-smooth),box-shadow .6s var(--ease-smooth)}
 .stat:hover{transform:translateY(-5px); box-shadow:0 16px 32px rgba(33,17,9,.06)}
 .stat b{font-family:var(--sans); font-weight:700; font-size:clamp(36px,4.6vw,56px); letter-spacing:-.02em; display:block; line-height:1.1}
-.stat b em{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; font-style:normal}
+.stat b em{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent; font-style:normal}
 .stat span{font-family:var(--sans); font-weight:500; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; display:block; margin-top:16px; line-height:1.75}
 
 /* GALLERY */
@@ -674,7 +705,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .gpage-head .kicker{margin-bottom:16px}
 #gpage-tkr .kicker{color:var(--tang)}
 .gpage-head h2{font-family:var(--sans);font-weight:700;font-size:clamp(38px,6.5vw,72px);line-height:1.05;letter-spacing:-.015em;text-transform:uppercase}
-.gpage-head h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gpage-head h2 .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gpage-head p{font-size:15.5px;line-height:1.9;max-width:560px;margin-top:20px}
 #gpage-dkv .gpage-head p{color:#5A4634}
 #gpage-tkr .gpage-head p{color:rgba(255,243,230,.8)}
@@ -693,7 +724,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 .pola img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-smooth)}
 .pola:hover img{transform:scale(1.05)}
 .pola figcaption{padding:16px 6px 20px;display:flex;gap:14px;align-items:flex-start}
-.pola .pnum{font-weight:800;font-size:13px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.04em;padding-top:2px}
+.pola .pnum{font-weight:800;font-size:13px;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.04em;padding-top:2px}
 .pola figcaption b{display:block;font-family:var(--sans);font-weight:700;font-size:17px;line-height:1.3}
 .pola figcaption span{display:block;font-size:13px;line-height:1.7;color:var(--muted);margin-top:5px}
 .tape{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-4deg);width:118px;height:27px;background:rgba(254,197,154,.88);border-left:2px dashed rgba(33,17,9,.18);border-right:2px dashed rgba(33,17,9,.18);z-index:3;box-shadow:0 3px 8px rgba(33,17,9,.08)}
@@ -756,7 +787,7 @@ header{position:fixed; top:16px; left:var(--gutter); right:var(--gutter); z-inde
 /* QUOTE + CTA + FOOTER */
 .quote{padding:var(--space) var(--gutter) 40px; text-align:center}
 .quote blockquote{font-family:var(--sans); font-weight:600; font-size:clamp(26px,4.2vw,46px); line-height:1.45; letter-spacing:-.01em; max-width:900px; margin-inline:auto}
-.quote blockquote .grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.quote blockquote .grad{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .quote cite{display:block; margin-top:32px; font-family:var(--sans); font-weight:400; font-style:normal; font-size:13.5px; color:var(--muted); letter-spacing:0; line-height:1.8; max-width:640px; margin-inline:auto}
 .cta{margin:32px var(--gutter) 8px; color:#fff; border-radius:28px; padding:56px 44px; display:flex; justify-content:space-between; gap:32px 40px; flex-wrap:wrap; align-items:center;
   background:linear-gradient(120deg,#FE9F5D,#FD6C41,#FC2A0D,#FD6C41,#FEC59A); background-size:240% 240%; animation:gradShift 12s cubic-bezier(.37,0,.63,1) infinite}
@@ -798,20 +829,20 @@ footer a{text-decoration:underline; text-underline-offset:3px}
 .ppage-badge{font-weight:700;font-size:12px;letter-spacing:.06em;padding:9px 14px;border-radius:999px;background:var(--grad);color:#fff;line-height:1.3;white-space:nowrap}
 .ppage-body{padding:48px var(--gutter) 64px;max-width:1120px;margin:0 auto}
 .ppage-head h2{font-family:var(--sans);font-weight:700;font-size:clamp(38px,6.5vw,72px);line-height:1.05;letter-spacing:-.015em;text-transform:uppercase}
-.ppage-head h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ppage-head h2 .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ppage-head p{font-size:15.5px;line-height:1.9;max-width:620px;margin-top:20px;color:#5A4634}
 .ppage-info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
 @media(max-width:800px){.ppage-info{grid-template-columns:1fr}}
 .pinfo{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--white)}
 .pinfo b{font-family:var(--sans);font-weight:700;font-size:26px;line-height:1.15;display:block}
-.pinfo b em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.pinfo b em{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
 .pinfo span{display:block;margin-top:10px;font-size:13.5px;line-height:1.75;color:var(--muted)}
 .ppage-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:start}
 @media(max-width:860px){.ppage-grid{grid-template-columns:1fr}}
 .pcard{border-radius:26px;padding:30px;background:var(--white);border:1px solid var(--line)}
 .pcard.dark{background:#211109;color:#FFF3E6;border-color:#211109}
 .pcard h3{font-family:var(--sans);font-weight:700;font-size:22px;line-height:1.25;margin-bottom:18px}
-.pcard h3 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pcard h3 .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 .psteps{list-style:none;padding:0;margin:0;display:grid;gap:18px}
 .psteps li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;line-height:1.8}
 .psteps li b.num2{width:38px;height:38px;flex-shrink:0;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:13px}
@@ -977,7 +1008,7 @@ section { padding: 0; }
 /* kartu admin Next.js memakai --radius:22px (CSS asli mengubah --radius jadi 999px) */
 .admin-card { border-radius: 22px; }
 /* kata loader versi Next.js: "JAYA" hitam + "NEGARA" gradient, seperti file awal */
-.motion-loader-text em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.motion-loader-text em { font-style: normal; background:var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* header asli memakai <header> polos; .site-header lama tidak dipakai lagi */
 .site-header { position: fixed; }
 /* gambar showcase asli memakai <img> biasa (bukan next/image) */
@@ -1002,7 +1033,7 @@ section { padding: 0; }
 .stat b .count { display: inline; font-size: inherit; line-height: inherit; margin: 0; }
 .stat b em {
   display: inline; font-size: 0.62em; line-height: 1;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background:var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .stat > span {
   display: block; margin-top: 0; font-size: 11.5px; line-height: 1.6;
@@ -1024,7 +1055,7 @@ section { padding: 0; }
 .menu-drop.open{opacity:1; transform:none; visibility:visible; transition:opacity .3s var(--ease-smooth), transform .45s var(--ease-smooth)}
 .menu-drop a{display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px; font-weight:700; font-size:16px; text-decoration:none; min-height:48px; transition:background .3s var(--ease-smooth)}
 .menu-drop a:hover{background:#FFF1E2}
-.menu-drop a:hover .md-label{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.menu-drop a:hover .md-label{background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent}
 .md-num{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--red); width:24px; flex-shrink:0}
 .md-label{flex:1}
 .md-tag{font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; background:#FFF1E2; color:var(--red); padding:4px 9px; border-radius:999px}
@@ -1111,7 +1142,7 @@ html.snap-home footer { scroll-snap-align: start; }
   letter-spacing: -.015em; text-transform: uppercase;
 }
 .stats-head h2 .grad {
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background:var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .stats-head .kicker { margin-bottom: 20px; }
 
@@ -1172,9 +1203,10 @@ html.snap-home footer { scroll-snap-align: start; }
 @media (pointer: coarse) { #cursorDiamond { display: none; } }
 
 /* --- Snap di HP: padding atas dipadatkan supaya konten tidak kepotong header --- */
+/* padding bawah 112px supaya konten terakhir tidak tertutup tombol WA / ke atas */
 @media (max-width: 640px) {
-  .snap-page:not(.hero-page):not(.statement):not(.quote) { padding: 100px 16px 48px; }
-  .snap-page.statement, .snap-page.quote { padding-top: 100px; padding-bottom: 48px; }
+  .snap-page:not(.hero-page):not(.statement):not(.quote) { padding: 100px 16px 112px; }
+  .snap-page.statement, .snap-page.quote { padding-top: 100px; padding-bottom: 112px; }
   .stats-head { margin-bottom: 28px; }
 }
 
@@ -1232,7 +1264,7 @@ html.snap-home footer { scroll-snap-align: start; }
 /* ---------- STATEMENT: editorial kiri + angka raksasa ---------- */
 .snap-page.statement{text-align:left; max-width:1120px}
 .st-kicker{margin-bottom:8px}
-.st-num{display:block; font-family:var(--sans); font-weight:800; font-size:clamp(88px,16vw,168px); line-height:.82; letter-spacing:-.03em; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; margin:6px 0 18px}
+.st-num{display:block; font-family:var(--sans); font-weight:800; font-size:clamp(88px,16vw,168px); line-height:.82; letter-spacing:-.03em; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent; margin:6px 0 18px}
 .statement h2{font-size:clamp(40px,7vw,86px); text-align:left}
 .statement p{text-align:left; margin:0; max-width:880px; font-size:clamp(20px,2.6vw,28px)}
 .statement small{text-align:left}
@@ -1303,7 +1335,7 @@ html.snap-home footer { scroll-snap-align: start; }
 .ppdb-page .ppdb-actions .btn-ppdb:hover{box-shadow:0 14px 28px rgba(20,9,3,.25)}
 
 /* ---------- TESTIMONI: tanda kutip raksasa ---------- */
-.quote .q-mark{display:block; font-family:var(--sans); font-weight:800; font-size:clamp(110px,18vw,200px); line-height:.55; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:10px}
+.quote .q-mark{display:block; font-family:var(--sans); font-weight:800; font-size:clamp(110px,18vw,200px); line-height:.55; background:var(--grad-text); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:10px}
 .quote blockquote{font-size:clamp(30px,4.6vw,56px)}
 .quote cite{background:#FFF1E2; color:var(--ink); border-radius:999px; padding:12px 22px; display:inline-block; margin-top:36px}
 .quote .kicker{margin-bottom:6px}
@@ -1343,4 +1375,80 @@ html.snap-home footer { scroll-snap-align: start; }
 @media(max-width:380px){
   .hero-page .g-row1{font-size:clamp(44px,13.5vw,56px)}
   .hero-page .g-row2{font-size:clamp(30px,9.4vw,40px)}
+}
+
+/* ==========================================================================
+   AUDIT + PERAPIAN TOTAL (branch desain-baru) — 2026-12-03
+   Temuan audit: (1) teks gradient orange pucat (#FEC59A) tidak terbaca di
+   atas krem/putih; (2) "BERKARAKTER" orange di atas foto gelap bertabrakan;
+   (3) kata highlight kecil di body text tidak terbaca; (4) tombol WA
+   menutupi teks di HP; (5) Statistik/CTA/Testimoni terlalu longgar;
+   (6) bobot font tidak konsisten (body 500, display 700 padahal file
+   Poppins user menyediakan 100-900). Perbaikan di bawah ini.
+   ========================================================================== */
+
+/* --- WARNA: BERKARAKTER jadi putih penuh di atas foto hero --- */
+.hero-page .word-grad .ch{background:none; color:#fff; -webkit-text-fill-color:#fff; animation:none}
+.hero-page .hero-bg::after{background:
+  linear-gradient(180deg, rgba(24,11,4,.58) 0%, rgba(24,11,4,.22) 30%, rgba(24,11,4,.42) 62%, rgba(24,11,4,.88) 100%),
+  linear-gradient(90deg, rgba(24,11,4,.52) 0%, rgba(24,11,4,.18) 55%, rgba(24,11,4,.30) 100%),
+  linear-gradient(115deg, rgba(252,42,13,.30) 0%, rgba(254,159,93,.08) 55%, rgba(252,42,13,.20) 100%)}
+.hero-page .hero-eyebrow span.txt b{color:#fff}
+.hero-page .ppdb-badge em{background:none; color:#FEC59A; -webkit-text-fill-color:#FEC59A}
+.hero-page .slogan-meta p b.grad-t{background:none; color:#fff; -webkit-text-fill-color:#fff; text-decoration:underline; text-decoration-color:#FD6C41; text-decoration-thickness:2px; text-underline-offset:4px}
+
+/* --- WARNA: teks gradient kecil jadi warna solid (bukan gradient pucat) --- */
+.brand-name em{background:none; color:var(--red); -webkit-text-fill-color:var(--red)}
+.pathway .pw-txt b em{background:none; color:var(--red); -webkit-text-fill-color:var(--red)}
+
+/* --- WARNA: kata highlight di body text jadi stabilo (tinta di atas peach) --- */
+.statement p .wgrad{background:#FFE3C7; color:var(--ink); -webkit-text-fill-color:var(--ink); padding:0 .18em; border-radius:.3em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+
+/* --- WARNA: marquee — span genap putih redup, bukan peach pucat --- */
+.marquee-track span:nth-child(even){background:none; color:rgba(255,255,255,.78); -webkit-text-fill-color:rgba(255,255,255,.78)}
+
+/* --- WARNA: badge & tag kartu TKR (gelap di atas orange → putih) --- */
+.gj-card.dark .gj-count{color:#fff}
+.gj-page .gj-card.dark .gj-tag{color:#fff}
+.gj-count{z-index:3}
+
+/* --- WARNA: badge orbit di atas foto — beri cakram gelap di belakang teks --- */
+.camp-view::before{content:""; position:absolute; inset:-7px; border-radius:50%; background:rgba(20,9,3,.42); z-index:0}
+.camp-view .cv-spin{position:relative; z-index:1}
+.camp-view .cv-core{z-index:2}
+.hero-page .orbit-badge::before{content:""; position:absolute; inset:-8px; border-radius:50%; background:rgba(20,9,3,.34); z-index:0}
+.hero-page .orbit-badge .ob-spin{position:relative; z-index:1}
+.hero-page .orbit-badge .ob-core{z-index:2}
+
+/* --- HIERARKI: satu skala — display 800, section H2 800, body 400 --- */
+.snap-page .sec-head h2, .statement h2, .stats-head h2, .ppage-head h2, .gpage-head h2{font-weight:800}
+.statement p{font-weight:400}
+.cta-page .cta-kicker{font-size:13px; font-weight:600; letter-spacing:.18em}
+.stats-page .stat b{font-weight:600; font-size:clamp(64px,8.5vw,124px)}
+
+/* --- SPACING: isi ruang kosong Statistik & CTA dengan fakta yang sudah ada --- */
+.stats-foot{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:48px}
+.stats-foot span{font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#fff; border:1.5px solid rgba(255,255,255,.55); border-radius:999px; padding:10px 18px; line-height:1.4}
+.cta-chips{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:4px}
+.cta-chips span{font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:rgba(255,255,255,.14); border:1.5px solid rgba(255,255,255,.45); border-radius:999px; padding:10px 18px; line-height:1.4}
+.snap-page.jurusan-page .sec-head{margin-bottom:28px}
+.quote blockquote{font-size:clamp(32px,5vw,64px)}
+
+/* --- SPACING: konten tidak lagi tertutup tombol mengambang (WA / ke atas) --- */
+.snap-page{padding-bottom:clamp(84px,9vw,108px)}
+.cta-page .cta{padding-bottom:112px}
+
+/* --- FOTO: showcase lebih sinematik; strip Kehidupan duotone diperkuat --- */
+.campus-page .camp-main{height:min(62svh,640px)}
+.life-page .gcard::after{background:linear-gradient(180deg, rgba(252,42,13,.26) 0%, rgba(252,42,13,.06) 38%, rgba(20,9,3,.58) 100%)}
+.life-page .gcard img{filter:saturate(1.12) contrast(1.04)}
+
+/* --- RESPONSIVE: tombol mengambang lebih kecil di HP --- */
+@media(max-width:640px){
+  .wa-float{width:52px; height:52px; left:14px; bottom:14px}
+  .wa-float svg{width:26px; height:26px}
+  .top-btn{width:48px; height:48px; right:14px; bottom:14px}
+  .hero-page .slogan-stage{padding-top:40px}
+  .hero-page .hero-ppdb-row{margin-bottom:22px}
+  .hero-page .slogan-meta{margin-top:26px}
 }
