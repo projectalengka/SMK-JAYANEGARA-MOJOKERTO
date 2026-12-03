@@ -24,7 +24,7 @@ export default async function RootLayout({ children }) {
       <body>
         <Motion />
         <Cursor />
-        <Header logoUrl={data.settings.school_logo_url} />
+        <Header />
         {children}
         <Footer />
         <a
