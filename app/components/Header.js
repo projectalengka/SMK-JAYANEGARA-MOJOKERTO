@@ -18,7 +18,7 @@ const MENU_LINKS = [
   { href: '/admin', label: 'Administrator', num: '06', tag: 'Login' },
 ];
 
-export default function Header() {
+export default function Header({ settings }) {
   const [open, setOpen] = useState(false);
   const dropRef = useRef(null);
   const btnRef = useRef(null);
@@ -91,9 +91,9 @@ export default function Header() {
           </Link>
         ))}
         <p className="md-contact">
-          SMK Jayanegara — Jl. Raya Bicak No. 06, Mojokerto
+          SMK Jayanegara — {(settings?.address || 'Jl. Raya Bicak No. 06, Mojokerto').trim() || 'Jl. Raya Bicak No. 06, Mojokerto'}
           <br />
-          halo@smkjayanegara.sch.id • (0274) 555-018
+          {(settings?.email || 'halo@smkjayanegara.sch.id').trim() || 'halo@smkjayanegara.sch.id'} • {(settings?.phone || '(0274) 555-018').trim() || '(0274) 555-018'}
         </p>
       </nav>
     </header>

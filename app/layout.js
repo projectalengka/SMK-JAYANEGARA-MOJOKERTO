@@ -19,17 +19,20 @@ const WA_SVG_PATH =
 
 export default async function RootLayout({ children }) {
   const data = await getSiteData();
+  // Nomor WA dari settings (Supabase) — tampil apa adanya, fallback ke
+  // nomor resmi yang sudah dikonfirmasi dari Instagram sekolah.
+  const waNumber = String(data.settings?.whatsapp_number || '628970005757').replace(/\D/g, '') || '628970005757';
   return (
     <html lang="id">
       <body>
         <Motion />
         <Cursor />
-        <Header />
+        <Header settings={data.settings} />
         {children}
-        <Footer />
+        <Footer settings={data.settings} />
         <a
           className="wa-float"
-          href="https://wa.me/628970005757?text=Halo%20Panitia%20PPDB%20SMK%20Jayanegara%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20siswa%20baru%202026%2F2027."
+          href={`https://wa.me/${waNumber}?text=Halo%20Panitia%20PPDB%20SMK%20Jayanegara%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20siswa%20baru%202026%2F2027.`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat PPDB via WhatsApp"

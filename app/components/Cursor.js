@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 // Kursor kustom baru — SIMPLE TAPI KEREN, bukan lagi dot + cincin:
 // satu diamond (kotak kecil) orange gradient dengan glow lembut yang
@@ -14,7 +15,13 @@ import { useEffect } from 'react';
 // kustom aktif (class has-custom-cursor di <html>); di perangkat sentuh
 // kursor kustom tidak pernah muncul dan kursor sistem tetap seperti biasa.
 export default function Cursor() {
+  // Panel admin adalah alat kerja, bukan etalase — kursor diamond + pill
+  // labelnya menutupi tombol/label di sana. Di /admin kursor kustom
+  // dimatikan total (kursor sistem kembali). usePathname membuat efek
+  // berjalan ulang saat navigasi client-side masuk/keluar /admin.
+  const pathname = usePathname();
   useEffect(() => {
+    if (pathname && pathname.startsWith('/admin')) return undefined;
     const fine = window.matchMedia('(pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cur = document.getElementById('cursorDiamond');
@@ -133,7 +140,7 @@ export default function Cursor() {
       document.removeEventListener('mouseup', onUp);
       document.documentElement.removeEventListener('mouseleave', onLeave);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <div id="cursorDiamond" aria-hidden="true">

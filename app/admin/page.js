@@ -234,16 +234,51 @@ export default function AdminPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
+  // Gulir halus ke sebuah elemen formulir edit. PENTING: situs ini memakai
+  // Lenis (smooth scroll global, Motion.js) yang menguasai posisi scroll
+  // lewat loop rAF-nya — scrollIntoView() bawaan akan dilawan/dibatalkan
+  // Lenis, sehingga halaman tampak tidak menggulir sama sekali. Karena itu
+  // pakai lenis.scrollTo() bila tersedia, fallback ke scrollIntoView.
+  // Offset -120 supaya formulir tidak tertutup header lengket (~90px).
+  function scrollToEdit(el) {
+    if (!el) return;
+    const lenis = typeof window !== 'undefined' ? window.__lenis : null;
+    if (lenis && typeof lenis.scrollTo === 'function') {
+      lenis.scrollTo(el, { offset: -120, duration: 1.1 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   // Form Edit Foto dirender di bawah semua tabel kategori — tanpa ini,
   // klik Edit tampak "tidak terjadi apa-apa" karena formnya muncul jauh
   // di bawah layar. Begitu form edit dibuka, gulir halaman ke formnya.
   useEffect(() => {
     if (!editingPhoto) return;
     const t = setTimeout(() => {
-      document.getElementById('edit-foto-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToEdit(document.getElementById('edit-foto-form'));
     }, 80);
     return () => clearTimeout(t);
   }, [editingPhoto]);
+
+  // Sama untuk edit Langkah & Syarat PPDB (form inline di dalam daftar —
+  // tetap digulir supaya baris yang diedit selalu terlihat penuh,
+  // terutama bila daftarnya panjang dan barisnya di bawah lipatan).
+  useEffect(() => {
+    if (!editingStep) return;
+    const t = setTimeout(() => {
+      scrollToEdit(document.getElementById(`edit-step-${editingStep.id}`));
+    }, 80);
+    return () => clearTimeout(t);
+  }, [editingStep]);
+
+  useEffect(() => {
+    if (!editingReq) return;
+    const t = setTimeout(() => {
+      scrollToEdit(document.getElementById(`edit-req-${editingReq.id}`));
+    }, 80);
+    return () => clearTimeout(t);
+  }, [editingReq]);
 
   async function loadAll() {
     const sb = createBrowserSupabase();
@@ -1153,7 +1188,7 @@ export default function AdminPage() {
           })()}
 
           {editingPhoto && (
-            <form id="edit-foto-form" onSubmit={savePhotoEdit} style={{ marginTop: 28, border: '1.5px solid var(--orange)', borderRadius: 16, padding: 18, background: '#FFF8F1', scrollMarginTop: 104 }}>
+            <form id="edit-foto-form" onSubmit={savePhotoEdit} style={{ marginTop: 28, border: '1.5px solid var(--orange)', borderRadius: 16, padding: 18, background: '#FFF8F1', scrollMarginTop: 120 }}>
               <h3 style={{ marginTop: 0 }}>Edit Foto — {editingPhoto.title}</h3>
               <p style={{ color: 'var(--muted)', marginTop: 0 }}>
                 <span className={styles.usedIn}>Dipakai di: {USED_IN[editingPhoto.category] || 'tidak tampil di website'}</span>
@@ -1306,7 +1341,7 @@ export default function AdminPage() {
             <p style={{ color: 'var(--muted)' }}>Klik “Edit” pada langkah untuk mengubah judul &amp; deskripsinya langsung di sini. Langkah yang diedit tampil di beranda (section PPDB) DAN di halaman PPDB.</p>
             <ol className="steps">
               {steps.map((st) => (
-                <li key={st.id}>
+                <li key={st.id} id={`edit-step-${st.id}`} style={{ scrollMarginTop: 120 }}>
                   <b className="num">{String(st.step_number).padStart(2, '0')}</b>
                   {editingStep?.id === st.id ? (
                     <form onSubmit={saveStep} style={{ flex: 1, display: 'grid', gap: 8 }}>
@@ -1338,7 +1373,7 @@ export default function AdminPage() {
             <h3 style={{ marginTop: 24 }}>Syarat Pendaftaran</h3>
             <ul className="reqs">
               {reqs.map((r) => (
-                <li key={r.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}>
+                <li key={r.id} id={`edit-req-${r.id}`} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start', scrollMarginTop: 120 }}>
                   {editingReq?.id === r.id ? (
                     <form onSubmit={saveReq} style={{ flex: 1, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                       <input style={{ flex: 1, minWidth: 200 }} value={editingReq.requirement} onChange={(e) => setEditingReq({ ...editingReq, requirement: e.target.value })} />
