@@ -464,7 +464,17 @@ header.header-solid{background:#FFF8F1; -webkit-backdrop-filter:none; backdrop-f
 .giant{font-family:var(--sans); font-weight:800; text-transform:uppercase; letter-spacing:-.03em; line-height:.98; position:relative; z-index:2}
 .g-row{display:flex; align-items:center; justify-content:center; gap:.14em; flex-wrap:nowrap; white-space:nowrap}
 .g-row2{margin-top:.02em; padding-left:.35em}
-.word{display:inline-flex; overflow:visible}
+.word{display:inline-flex; overflow:visible; position:relative}
+/* Garis bawah slogan — BUKAN coretan SVG bebas lagi: batang gradient yang
+   menempel tepat di bawah kata (left:0 right:0 di dalam .word) sehingga
+   panjangnya SELALU sama persis dengan kata, di layar apa pun — simetris
+   dan tidak pernah meluber. Ujung bulat + titik oranye + kilau gradient
+   yang bergeser pelan; digambar masuk (clip-path) saat hero dimuat. */
+.word-rule{position:absolute; left:0; right:0; bottom:0; height:.06em; min-height:5px; border-radius:999px; background:linear-gradient(90deg,#FEC59A,#FE9F5D,#FD6C41,#FC2A0D,#FD6C41,#FEC59A); background-size:220% 100%; box-shadow:0 4px 22px rgba(252,42,13,.5); animation:ruleShimmer 5s linear infinite}
+.word-rule::before,.word-rule::after{content:""; position:absolute; top:50%; width:.1em; height:.1em; min-width:9px; min-height:9px; border-radius:50%; background:#FC2A0D; box-shadow:0 0 0 3px rgba(252,42,13,.25), 0 0 14px rgba(252,42,13,.8); transform:translateY(-50%)}
+.word-rule::before{left:-.05em}
+.word-rule::after{right:-.05em}
+@keyframes ruleShimmer{to{background-position:220% 0}}
 .ch{display:inline-block; will-change:transform; transform-origin:50% 100%}
 .word-solid{color:var(--ink)}
 .word-grad .ch{background:linear-gradient(100deg,#FE9F5D,#FD6C41,#FC2A0D,#FD6C41,#FE9F5D); background-size:260% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradSlide 6s linear infinite}
@@ -472,8 +482,6 @@ header.header-solid{background:#FFF8F1; -webkit-backdrop-filter:none; backdrop-f
 .g-row2{font-size:clamp(36px,9.6vw,128px)}
 @keyframes gradSlide{to{background-position:260% 0}}
 .g-spark{color:var(--red); font-size:.38em; display:inline-block; line-height:1; will-change:transform}
-.slogan-underline{width:min(620px,72vw); margin:14px auto 0; display:block; overflow:visible}
-.slogan-underline path{stroke:var(--red); stroke-width:5; fill:none; stroke-linecap:round}
 .orbit-badge{position:absolute; z-index:3; width:118px; height:118px; right:2%; top:-28px; pointer-events:none}
 .orbit-badge .ob-spin{width:100%; height:100%; animation:spin 16s linear infinite}
 .orbit-badge .ob-spin text{font-family:var(--sans); font-size:10.2px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; fill:var(--ink)}
@@ -874,7 +882,7 @@ footer a{text-decoration:underline; text-underline-offset:3px}
 .reveal{opacity:0; transform:translateY(32px); will-change:transform,opacity}
 .no-anim .reveal{opacity:1; transform:none}
 .no-anim .statement p .w{opacity:1}
-@media(prefers-reduced-motion:reduce){.marquee-track,.orbit-badge .ob-spin,.ppdb-badge i,.blob,.word-grad .ch,.cta,.divider .dcirc i{animation:none} .reveal{opacity:1; transform:none} .statement p .w{opacity:1}}
+@media(prefers-reduced-motion:reduce){.marquee-track,.orbit-badge .ob-spin,.ppdb-badge i,.blob,.word-grad .ch,.word-rule,.cta,.divider .dcirc i{animation:none} .reveal{opacity:1; transform:none} .statement p .w{opacity:1}}
 
 /* FIX BERCAK DI UJUNG ELEMEN GRADIENT (audit menyeluruh) — versi sebelumnya mengunci
    tile pas 100% 100%; saat elemen bergeser sub-piksel (magnet hover / skala layar),
@@ -960,7 +968,6 @@ img,svg,video,iframe{max-width:100%}
   .ppdb-badge{font-size:10px; letter-spacing:.09em; padding:9px 13px; text-align:center}
   .slogan-note{gap:8px}
   .slogan-note span{font-size:10px; padding:7px 11px}
-  .slogan-underline{width:min(620px,86vw)}
   .pathway{padding:12px 13px; gap:13px}
   .pathway img{width:62px; height:56px}
   .pathway .pw-txt b{font-size:17px}
@@ -1248,7 +1255,6 @@ html.snap-home footer { scroll-snap-align: start; }
 .hero-page .g-row1{font-size:clamp(64px,13.5vw,184px)}
 .hero-page .g-row2{font-size:clamp(44px,10.2vw,138px); padding-left:0}
 .hero-page .word-solid{color:#fff}
-.hero-page .slogan-underline{margin:18px 0 0}
 .hero-page .slogan-note{justify-content:flex-start}
 .hero-page .slogan-note span{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.4); color:#fff}
 .hero-page .slogan-note span.hot{background:var(--grad); border-color:transparent}

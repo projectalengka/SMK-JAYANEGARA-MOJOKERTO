@@ -123,12 +123,10 @@ export default async function Home() {
               <span className="g-row g-row2" id="gRow2">
                 <span className="word word-grad" aria-hidden="true">
                   <Chars word={slogan2} />
+                  <span className="word-rule" aria-hidden="true" />
                 </span>
               </span>
             </h1>
-            <svg className="slogan-underline" viewBox="0 0 620 22" aria-hidden="true">
-              <path id="sloganPath" d="M6 14 C 140 4, 300 20, 614 8" />
-            </svg>
             <div className="slogan-note" aria-hidden="true">
               <span className="hot">✦ Slogan Sekolah</span>
               <span>{s.hero_note1}</span>
@@ -400,7 +398,7 @@ export default async function Home() {
               Datang ke Open House — {ppdb.open_house_long}. {s.cta_text}
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
             <Link className="btn-white magnet" href="/ppdb">
               Daftar PPDB ↗
             </Link>
