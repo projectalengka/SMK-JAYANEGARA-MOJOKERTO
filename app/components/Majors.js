@@ -73,7 +73,7 @@ export default function Majors({ majors, photos }) {
   }
 
   return (
-    <section className="jurusan" id="jurusan" ref={sectionRef}>
+    <section className="jurusan" ref={sectionRef}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img id="jurPreview" ref={previewRef} src={majors[0]?.cover_photo_url || '/images/dkv.jpg'} alt="" aria-hidden="true" />
       {majors.map((m, i) => {

@@ -1059,3 +1059,120 @@ section { padding: 0; }
   .sec-head h2{font-size:clamp(32px,9vw,40px)}
   .statement h2{font-size:clamp(26px,8vw,32px)}
 }
+
+/* ==========================================================================
+   REDESIGN — HALAMAN PENUH + SCROLL-SNAP + KURSOR DIAMOND (branch desain-baru)
+   Beranda dipecah jadi "halaman-halaman" setinggi layar: satu konten per
+   halaman, scroll-snap proximity membantu pindah halaman tanpa menumpuk.
+   Snap hanya aktif di beranda (class .snap-home di <html>, dipasang oleh
+   Motion.js) — halaman lain (PPDB, galeri, admin) tetap scroll biasa.
+   Lenis + snap proximity aman: snap hanya bekerja saat scroll hampir
+   berhenti di dekat batas halaman; scroll tetap bebas, tidak terkunci.
+   ========================================================================== */
+
+/* --- Snap: hanya beranda; proximity (bukan mandatory) supaya tidak menjebak --- */
+html.snap-home { scroll-snap-type: y proximity; scroll-padding-top: 96px; }
+@media (max-width: 640px) { html.snap-home { scroll-padding-top: 84px; } }
+@media (prefers-reduced-motion: reduce) { html.snap-home { scroll-snap-type: none; } }
+html.snap-home footer { scroll-snap-align: start; }
+
+/* --- Tiap halaman: setinggi layar penuh (svh supaya pas di HP), snap ke awal --- */
+.snap-page { min-height: 100svh; scroll-snap-align: start; }
+.snap-page:not(.hero-page):not(.statement):not(.quote) {
+  padding: 112px var(--gutter) 64px;
+  display: flex; flex-direction: column;
+}
+.snap-page.statement, .snap-page.quote {
+  padding-top: 112px; padding-bottom: 64px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.snap-center { justify-content: center; }
+/* Garis pemisah halus antar halaman yang bersebelahan */
+.snap-page + .snap-page { border-top: 1px solid var(--line); }
+
+/* --- Penyesuaian isi di dalam halaman snap (hapus margin/padding ganda) --- */
+.snap-page .sec-head { padding: 0 0 32px; }
+.snap-page .jurusan { margin: 0; }
+.snap-page .stats { margin: 0; }
+.snap-page .gallery { margin: 0; }
+.snap-page .gj-grid { margin: 0; }
+.snap-page .timeline { margin: 0; }
+.snap-page .ppdb-actions { margin: 28px 0 0; }
+.snap-page .campus { margin-top: 0; }
+.snap-page .cta { margin: 0; width: 100%; }
+.snap-page .quote { padding: 0; }
+/* Halaman statistik: grid di tengah, lebar penuh sampai 1200px */
+.stats-page .stats { width: 100%; max-width: 1200px; margin: 0 auto; }
+.stats-head { text-align: center; margin-bottom: 36px; }
+.stats-head h2 {
+  font-family: var(--sans); font-weight: 700;
+  font-size: clamp(36px, 6.5vw, 76px); line-height: 1.08;
+  letter-spacing: -.015em; text-transform: uppercase;
+}
+.stats-head h2 .grad {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stats-head .kicker { margin-bottom: 20px; }
+
+/* --- Navigasi dot halaman (desktop, pointer halus) --- */
+.page-dots {
+  position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+  z-index: 850; display: flex; flex-direction: column; gap: 12px;
+}
+.page-dots button {
+  width: 10px; height: 10px; min-height: 10px; padding: 0; border-radius: 999px;
+  border: 1.5px solid rgba(33, 17, 9, .35); background: rgba(255, 255, 255, .75);
+  cursor: pointer; position: relative; transition: all .4s var(--ease-smooth);
+}
+.page-dots button.on {
+  background: var(--grad); border-color: transparent; height: 28px;
+  box-shadow: 0 4px 12px rgba(252, 42, 13, .35);
+}
+.page-dots button span {
+  position: absolute; right: 22px; top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: var(--ink); color: #FFF3E6; font-size: 11px; font-weight: 600;
+  letter-spacing: .06em; padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease-smooth), transform .3s var(--ease-smooth);
+}
+.page-dots button:hover span, .page-dots button:focus-visible span {
+  opacity: 1; transform: translateY(-50%) translateX(0);
+}
+@media (max-width: 900px), (pointer: coarse) { .page-dots { display: none; } }
+
+/* --- Kursor baru: diamond orange + pill label kontekstual --- */
+#cursorDiamond {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+  will-change: transform, opacity; opacity: 0; transition: opacity .3s ease;
+}
+#cursorDiamond .cur-shape {
+  display: block; width: 14px; height: 14px; border-radius: 3px;
+  transform: rotate(45deg); background: var(--grad);
+  box-shadow: 0 0 0 4px rgba(252, 42, 13, .12), 0 6px 18px rgba(252, 42, 13, .35);
+  transition: width .35s var(--ease-smooth), height .35s var(--ease-smooth),
+    border-radius .35s var(--ease-smooth), transform .35s var(--ease-smooth),
+    background .35s var(--ease-smooth), box-shadow .35s var(--ease-smooth);
+}
+#cursorDiamond.label-mode .cur-shape {
+  width: 86px; height: 36px; border-radius: 999px; transform: rotate(0deg);
+  box-shadow: 0 10px 26px rgba(252, 42, 13, .4);
+}
+#cursorDiamond.text-mode .cur-shape {
+  width: 3px; height: 26px; border-radius: 2px; transform: rotate(0deg);
+  background: var(--red); box-shadow: none;
+}
+#cursorLabel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity .25s ease .05s;
+}
+#cursorDiamond.label-mode #cursorLabel { opacity: 1; }
+@media (pointer: coarse) { #cursorDiamond { display: none; } }
+
+/* --- Snap di HP: padding atas dipadatkan supaya konten tidak kepotong header --- */
+@media (max-width: 640px) {
+  .snap-page:not(.hero-page):not(.statement):not(.quote) { padding: 100px 16px 48px; }
+  .snap-page.statement, .snap-page.quote { padding-top: 100px; padding-bottom: 48px; }
+  .stats-head { margin-bottom: 28px; }
+}
