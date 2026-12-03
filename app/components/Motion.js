@@ -9,8 +9,8 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger);
 
 // Motion global — dipulihkan dari file awal: Lenis smooth scroll +
-// GSAP (loader bola gradient, hero per-huruf + foto inline + garis
-// gambar, scrub slogan, progress bar, divider circle, marquee yang
+// GSAP (loader bola gradient, hero per-huruf + garis gambar,
+// scrub slogan, progress bar, divider circle, marquee yang
 // makin cepat saat scroll, statement word-scrub, reveal, parallax,
 // count-up statistik, tombol magnetik). Hormati prefers-reduced-motion.
 // Semua state awal diatur lewat JS (bukan CSS-hidden), jadi kalau GSAP
@@ -135,12 +135,6 @@ export default function Motion() {
             '-=0.7',
           )
           .fromTo(
-            '#inlinePhoto',
-            { scaleX: 0, opacity: 0 },
-            { scaleX: 1, opacity: 1, duration: 1.1, ease: 'elastic.out(1,.55)', delay: 0.7 },
-            '-=0.9',
-          )
-          .fromTo(
             '.g-spark',
             { scale: 0, rotate: -90 },
             { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(2)', delay: 0.95 },
@@ -196,7 +190,6 @@ export default function Motion() {
         gsap.fromTo('.camp-shine', { left: '-55%' }, { left: '118%', duration: 1.3, ease: 'power2.inOut', delay: 1.55, stagger: 0.18 });
         // Gerakan hidup berkelanjutan (mulai setelah intro selesai)
         gsap.to('.g-spark', { rotate: 180, scale: 1.25, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.6 });
-        gsap.to('#inlinePhoto', { y: -6, duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.6 });
         gsap.to('.orbit-badge', { y: 10, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.6 });
 
         // Slogan scrub saat scroll: dua baris bergerak berlawanan + melebar

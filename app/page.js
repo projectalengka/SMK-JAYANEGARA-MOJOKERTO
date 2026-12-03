@@ -36,6 +36,9 @@ export default async function Home() {
     <main id="beranda">
       {/* HERO */}
       <section className="hero">
+        <div className="hero-bg" aria-hidden="true">
+          <Image src={s.hero_photo_url || '/images/sekolah.jpg'} alt="" fill sizes="100vw" priority />
+        </div>
         <div className="blob" aria-hidden="true" />
         <div className="hero-in">
           <div className="hero-eyebrow" id="heroEyebrow">
@@ -67,9 +70,6 @@ export default async function Home() {
               <span className="g-row g-row1" id="gRow1">
                 <span className="word word-solid" aria-hidden="true">
                   <Chars word="HANDAL" />
-                </span>
-                <span className="inline-photo" id="inlinePhoto" aria-hidden="true">
-                  <Image src={s.hero_photo_url || '/images/sekolah.jpg'} alt="" width={520} height={260} priority />
                 </span>
                 <span className="g-spark" aria-hidden="true">✦</span>
               </span>
