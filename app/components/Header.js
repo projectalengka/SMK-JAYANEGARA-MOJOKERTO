@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import LogoSekolah from './LogoSekolah';
 
-// Header: floating glass bar, lockup brand (logo resmi sekolah bila ada,
-// kalau tidak ikon topi toga SVG) + teks SMK • Mojokerto / JAYA-NEGARA /
-// Handal • Berkarakter, tombol PPDB + Menu.
+// Header: floating glass bar, brand memakai logo resmi sekolah (SVG inline
+// LogoSekolah.js — gear berputar + kilau looping), tombol PPDB + Menu.
 // Menu: panel dropdown kaca di bawah header (bukan overlay fullscreen).
 // Dropdown menutup saat: klik link, klik di luar panel, tekan Escape,
 // atau klik tombol Menu lagi.
@@ -13,19 +14,17 @@ const MENU_LINKS = [
   { href: '/', label: 'Beranda', num: '01' },
   { href: '/#tentang', label: 'Tentang', num: '02' },
   { href: '/#jurusan', label: 'Jurusan', num: '03' },
-  { href: '/#galeri', label: 'Galeri', num: '04' },
+  { href: '/#galeri-jurusan', label: 'Galeri', num: '04' },
   { href: '/ppdb', label: 'PPDB', num: '05' },
   { href: '/admin', label: 'Administrator', num: '06', tag: 'Login' },
 ];
 
-export default function Header({ logoUrl }) {
+export default function Header({ settings }) {
   const [open, setOpen] = useState(false);
-  // Bila file logo belum ada di repo / URL logo rusak, kembali ke ikon
-  // topi toga supaya header tidak menampilkan gambar rusak.
-  const [logoOk, setLogoOk] = useState(true);
-  useEffect(() => {
-    setLogoOk(true);
-  }, [logoUrl ]);
+  const pathname = usePathname();
+  // Di panel admin bar header dibuat solid (tanpa kaca tembus pandang)
+  // supaya isi halaman yang digulir tidak tampak samar di baliknya.
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
   const dropRef = useRef(null);
   const btnRef = useRef(null);
 
@@ -49,29 +48,10 @@ export default function Header({ logoUrl }) {
   }, [open ]);
 
   return (
-    <header id="top">
+    <header id="top" className={isAdmin ? 'header-solid' : undefined}>
       <div className="h-left">
         <Link className="brand" href="/" aria-label="SMK Jayanegara — Handal Berkarakter">
-          {logoUrl && logoOk ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="brand-logo" src={logoUrl} alt="Logo SMK Jayanegara" onError={() => setLogoOk(false)} />
-          ) : (
-            <span className="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <path d="M16 3 28 8.5v3L16 17 4 11.5v-3L16 3Z" fill="#fff" />
-                <path d="M9 14.2V21c0 2 3.1 3.6 7 3.6s7-1.6 7-3.6v-6.8l-7 3.2-7-3.2Z" fill="#fff" opacity=".92" />
-                <path d="M26.5 12v8.2" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
-                <circle cx="26.5" cy="23" r="1.9" fill="#fff" />
-              </svg>
-            </span>
-          )}
-          <span className="brand-text">
-            <span className="brand-eyebrow">SMK • Mojokerto</span>
-            <span className="brand-name">
-              Jaya<em>negara</em>
-            </span>
-            <span className="brand-tag">Handal • Berkarakter</span>
-          </span>
+          <LogoSekolah />
         </Link>
       </div>
       <div className="h-right">
@@ -84,6 +64,7 @@ export default function Header({ logoUrl }) {
           id="menuBtn"
           type="button"
           aria-label={open ? 'Tutup menu' : 'Buka menu'}
+          data-cursor-label={open ? 'Tutup' : 'Menu'}
           aria-expanded={open}
           aria-controls="menuDrop"
           onClick={() => setOpen((o) => !o)}
@@ -115,9 +96,9 @@ export default function Header({ logoUrl }) {
           </Link>
         ))}
         <p className="md-contact">
-          SMK Jayanegara — Jl. Raya Bicak No. 06, Mojokerto
+          SMK Jayanegara — {(settings?.address || 'Jl. Raya Bicak No. 06, Mojokerto').trim() || 'Jl. Raya Bicak No. 06, Mojokerto'}
           <br />
-          halo@smkjayanegara.sch.id • (0274) 555-018
+          {(settings?.email || 'halo@smkjayanegara.sch.id').trim() || 'halo@smkjayanegara.sch.id'} • {(settings?.phone || '(0274) 555-018').trim() || '(0274) 555-018'}
         </p>
       </nav>
     </header>

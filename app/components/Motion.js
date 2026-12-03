@@ -8,6 +8,20 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Halaman-halaman beranda (snap pages) — untuk navigasi dot di tepi kanan.
+const PAGE_SECTIONS = [
+  { id: 'beranda', label: 'Beranda' },
+  { id: 'tentang', label: 'Tentang' },
+  { id: 'kampus', label: 'Kampus' },
+  { id: 'jurusan', label: 'Jurusan' },
+  { id: 'galeri-jurusan', label: 'Galeri Jurusan' },
+  { id: 'stats', label: 'Statistik' },
+  { id: 'galeri', label: 'Kehidupan' },
+  { id: 'ppdb', label: 'PPDB' },
+  { id: 'testimoni', label: 'Testimoni' },
+  { id: 'daftar', label: 'Daftar' },
+];
+
 // Motion global — dipulihkan dari file awal: Lenis smooth scroll +
 // GSAP (loader bola gradient, hero per-huruf + garis gambar,
 // scrub slogan, progress bar, divider circle, marquee yang
@@ -17,12 +31,19 @@ gsap.registerPlugin(ScrollTrigger);
 // gagal dimuat konten tetap terlihat.
 export default function Motion() {
   const [loading, setLoading] = useState(true);
+  const [activePage, setActivePage] = useState(0);
   const pathname = usePathname();
   const barRef = useRef(null);
   const loaderRef = useRef(null);
+  const lenisRef = useRef(null);
   const firstLoadRef = useRef(true);
 
   useEffect(() => {
+    // REDESIGN: scroll-snap hanya di beranda — class di <html> mengaktifkan
+    // CSS snap (y proximity) + scroll-padding; halaman lain tetap normal.
+    const isHome = pathname === '/';
+    document.documentElement.classList.toggle('snap-home', isHome);
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       document.body.classList.add('no-anim');
@@ -48,7 +69,16 @@ export default function Motion() {
     document.documentElement.style.scrollBehavior = 'auto';
 
     // --- Lenis smooth scroll, digerakkan gsap.ticker ---
+    // Catatan soal snap: Lenis + scroll-snap proximity (bukan mandatory)
+    // adalah kombinasi yang aman — snap hanya "membantu" saat scroll
+    // hampir berhenti di dekat batas halaman; scroll tetap bebas dan
+    // tidak ada section yang terkunci. Di sentuhan (touch) Lenis tidak
+    // menghaluskan scroll (native), jadi snap CSS bekerja penuh di HP.
     const lenis = new Lenis({ lerp: 0.075, duration: 1.6, smoothWheel: true });
+    lenisRef.current = lenis;
+    // Diekspos agar penampil (mis. LifeViewer) bisa stop/start scroll
+    // saat overlay dibuka/ditutup.
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const raf = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -71,7 +101,10 @@ export default function Motion() {
       if (!target) return; // biarkan navigasi Next.js berjalan (beda halaman)
       if (window.location.pathname !== '/') return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -84, duration: 1.4 });
+      // Offset = scroll-padding-top (96 desktop / 84 mobile) supaya
+      // tujuan anchor mendarat tepat di titik snap halaman.
+      const off = window.innerWidth <= 640 ? -84 : -96;
+      lenis.scrollTo(target, { offset: off, duration: 1.4 });
     };
     on(document, 'click', onAnchorClick);
 
@@ -87,6 +120,23 @@ export default function Motion() {
             scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
           },
         );
+      }
+
+      // --- Navigasi dot halaman (beranda): dot aktif mengikuti section
+      // yang sedang terlihat; klik dot melompat ke halaman itu via Lenis.
+      if (pathname === '/') {
+        PAGE_SECTIONS.forEach((sec, i) => {
+          const el = document.getElementById(sec.id);
+          if (!el) return;
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 55%',
+            end: 'bottom 55%',
+            onToggle: (self) => {
+              if (self.isActive) setActivePage(i);
+            },
+          });
+        });
       }
 
       // --- Marquee: loop tak berujung, kecepatan merespons scroll ---
@@ -158,18 +208,6 @@ export default function Motion() {
             { opacity: 1, y: 0, duration: 1.05, stagger: 0.14, delay: 0.85 },
             '-=0.7',
           );
-        // Garis bawah slogan menggambar sendiri
-        const sp = document.getElementById('sloganPath');
-        if (sp) {
-          try {
-            const L = sp.getTotalLength();
-            sp.style.strokeDasharray = L;
-            sp.style.strokeDashoffset = L;
-            gsap.to(sp, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', delay: 1.05 });
-          } catch (e) {
-            /* abaikan */
-          }
-        }
         // Campus showcase: foto utama terbuka dari bawah, pelengkap meluncur
         gsap.fromTo('.campus-head', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.55 });
         gsap.fromTo(
@@ -288,7 +326,10 @@ export default function Motion() {
           opacity: 1,
           stagger: 0.04,
           ease: 'none',
-          scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 62%', scrub: 0.8 },
+          // Bukan scrub: halaman statement setinggi layar + snap membuat
+          // scrub tidak pernah mencapai akhir sehingga kata terakhir
+          // tertinggal pucat. Sekali terlihat, semua kata menyala penuh.
+          scrollTrigger: { trigger: '.statement', start: 'top 75%', once: true },
         });
       }
 
@@ -344,14 +385,41 @@ export default function Motion() {
       cleanups.forEach((fn) => fn());
       gsap.ticker.remove(raf);
       lenis.destroy();
+      lenisRef.current = null;
+      if (window.__lenis === lenis) window.__lenis = null;
       document.documentElement.style.scrollBehavior = prevScrollBehavior;
+      document.documentElement.classList.remove('snap-home');
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
+  const goToPage = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const off = window.innerWidth <= 640 ? -84 : -96;
+    if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: off, duration: 1.3 });
+    else el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <>
       <div ref={barRef} className="scroll-progress" aria-hidden="true" />
+      {pathname === '/' && (
+        <nav className="page-dots" aria-label="Navigasi halaman">
+          {PAGE_SECTIONS.map((sec, i) => (
+            <button
+              key={sec.id}
+              type="button"
+              className={i === activePage ? 'on' : ''}
+              aria-label={`Ke halaman ${sec.label}`}
+              aria-current={i === activePage ? 'true' : undefined}
+              onClick={() => goToPage(sec.id)}
+            >
+              <span>{sec.label}</span>
+            </button>
+          ))}
+        </nav>
+      )}
       {loading && (
         <div ref={loaderRef} className="motion-loader" aria-hidden="true">
           <span className="motion-loader-ball" />

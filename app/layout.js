@@ -1,17 +1,12 @@
-import { Poppins } from 'next/font/google';
 import './globals.css';
+// Font Poppins self-hosted via @font-face di globals.css (18 file TTF
+// kiriman user di public/fonts/, weight 100-900 + italic). Tidak lagi
+// memakai next/font/google supaya situs memakai PERSIS file user.
 import { getSiteData } from '../lib/data';
 import Header from './components/Header';
 import Motion from './components/Motion';
 import Cursor from './components/Cursor';
 import Footer from './components/Footer';
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-poppins',
-});
 
 export const metadata = {
   title: 'SMK Jayanegara — Handal Berkarakter',
@@ -24,17 +19,20 @@ const WA_SVG_PATH =
 
 export default async function RootLayout({ children }) {
   const data = await getSiteData();
+  // Nomor WA dari settings (Supabase) — tampil apa adanya, fallback ke
+  // nomor resmi yang sudah dikonfirmasi dari Instagram sekolah.
+  const waNumber = String(data.settings?.whatsapp_number || '628970005757').replace(/\D/g, '') || '628970005757';
   return (
-    <html lang="id" className={poppins.variable}>
+    <html lang="id">
       <body>
         <Motion />
         <Cursor />
-        <Header logoUrl={data.settings.school_logo_url} />
+        <Header settings={data.settings} />
         {children}
-        <Footer />
+        <Footer settings={data.settings} />
         <a
           className="wa-float"
-          href="https://wa.me/628970005757?text=Halo%20Panitia%20PPDB%20SMK%20Jayanegara%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20siswa%20baru%202026%2F2027."
+          href={`https://wa.me/${waNumber}?text=Halo%20Panitia%20PPDB%20SMK%20Jayanegara%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20siswa%20baru%202026%2F2027.`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat PPDB via WhatsApp"
