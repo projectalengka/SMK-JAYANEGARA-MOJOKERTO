@@ -20,6 +20,12 @@ const MENU_LINKS = [
 
 export default function Header({ logoUrl }) {
   const [open, setOpen] = useState(false);
+  // Bila file logo belum ada di repo / URL logo rusak, kembali ke ikon
+  // topi toga supaya header tidak menampilkan gambar rusak.
+  const [logoOk, setLogoOk] = useState(true);
+  useEffect(() => {
+    setLogoOk(true);
+  }, [logoUrl ]);
   const dropRef = useRef(null);
   const btnRef = useRef(null);
 
@@ -46,9 +52,9 @@ export default function Header({ logoUrl }) {
     <header id="top">
       <div className="h-left">
         <Link className="brand" href="/" aria-label="SMK Jayanegara — Handal Berkarakter">
-          {logoUrl ? (
+          {logoUrl && logoOk ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="brand-logo" src={logoUrl} alt="Logo SMK Jayanegara" />
+            <img className="brand-logo" src={logoUrl} alt="Logo SMK Jayanegara" onError={() => setLogoOk(false)} />
           ) : (
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
